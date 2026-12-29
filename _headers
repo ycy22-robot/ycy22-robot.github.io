@@ -1,0 +1,7 @@
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/assets/*.mp4
+  Accept-Ranges: bytes
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=86400
