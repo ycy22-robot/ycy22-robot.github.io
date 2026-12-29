@@ -181,7 +181,7 @@
         <article class="research-row">
           <div class="research-media contain">
             <a href="projects/contact-force-control.html">
-              <img src="assets/phd/planning_exp_setup.jpg" alt="Curved-surface contact mechanics and compliant force control experimental schematic">
+              <img src="assets/phd/jmp_robot_render.jpg" alt="6-DOF industrial grinding robot arm with force control unit and tilted flexible disc on curved workpiece">
             </a>
           </div>
           <div>
@@ -250,7 +250,7 @@
           </p>
         </article>
 
-        <!-- Demo 2 (Row 1 Right): Logistics 2x Accelerated Long Rollout + 3rd-Person (31 s) + 3DGS Sim -->
+        <!-- Demo 2 (Row 1 Right): Logistics 2x Accelerated Long Rollout + 3rd-Person (31 s) -->
         <article class="demo-item" data-tabs>
           <div class="tab-panel active" data-tab-panel="demo-log-2x">
             <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_2x_long_hd.jpg">
@@ -262,11 +262,6 @@
               <source src="assets/logistics/logistics_2x_long_3rd.mp4" type="video/mp4">
             </video>
           </div>
-          <div class="tab-panel" data-tab-panel="demo-log-3dgs">
-            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/real2sim_3dgs.jpg">
-              <source src="assets/logistics/real2sim_3dgs.mp4" type="video/mp4">
-            </video>
-          </div>
           <div class="demo-head">
             <h3 class="demo-title">
               <span data-lang="en">2&times; Accelerated Humanoid Parcel Flipping (58 s Unedited HD)</span>
@@ -275,33 +270,43 @@
             <div class="mini-tabs" role="tablist">
               <button type="button" class="tab-btn active" data-tab-btn="demo-log-2x" aria-selected="true"><span data-lang="en">2&times; HD (58 s)</span><span data-lang="zh">2&times; 高清 (58 s)</span></button>
               <button type="button" class="tab-btn" data-tab-btn="demo-log-3rd" aria-selected="false"><span data-lang="en">3rd-Person (31 s)</span><span data-lang="zh">第三视角 (31 s)</span></button>
-              <button type="button" class="tab-btn" data-tab-btn="demo-log-3dgs" aria-selected="false"><span data-lang="en">3DGS Sim</span><span data-lang="zh">3DGS 孪生</span></button>
             </div>
           </div>
           <p class="demo-desc" data-lang="en">
-            Unedited 58 s real-time (1.0&times;) accelerated rollout: 10 consecutive mixed flips in less time than 8 flips at 1&times; (~4–6 s/parcel), plus 31 s third-person sorting and Isaac Sim + 3DGS twin.
+            Unedited 58 s real-time (1.0&times;) accelerated rollout: 10 consecutive mixed flips in less time than 8 flips at 1&times; (~4–6 s/parcel), paired with a 31 s third-person sorting rollout (7 flips).
           </p>
           <p class="demo-desc" data-lang="zh">
-            真实 1.0&times; 实时 58 秒一镜到底加速实拍：更短时间内连续完成 10 件混堆翻包（活跃周期约 4–6 s/件），附 31 秒第三视角连续分拣与 Isaac Sim + 3DGS 工位孪生。
+            真实 1.0&times; 实时 58 秒一镜到底加速实拍：更短时间内连续完成 10 件混堆翻包（活跃周期约 4–6 s/件），附 31 秒第三视角连续分拣实拍（7 连翻）。
           </p>
         </article>
 
-        <!-- Demo 3: PICO VR Bimanual Teleoperation -->
-        <article class="demo-item">
-          <video controls muted loop playsinline preload="metadata" poster="assets/teleop/teleop_vr_demo.jpg">
-            <source src="assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
-          </video>
+        <!-- Demo 3: PICO VR Bimanual Teleoperation & Food-Service 3DGS Tabletop Twin -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="demo-vr-teleop">
+            <video controls muted loop playsinline preload="metadata" poster="assets/teleop/teleop_vr_demo.jpg">
+              <source src="assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-food-3dgs">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/real2sim_3dgs.jpg">
+              <source src="assets/logistics/real2sim_3dgs.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="demo-head">
             <h3 class="demo-title">
-              <span data-lang="en">Low-Latency PICO VR Bimanual Teleoperation (G1-D)</span>
-              <span data-lang="zh">低延迟 PICO VR 双臂遥操作采集（Unitree G1-D）</span>
+              <span data-lang="en">Low-Latency PICO VR Teleoperation &amp; 3DGS Tabletop Twin</span>
+              <span data-lang="zh">低延迟 PICO VR 双臂遥操与餐饮桌面 3DGS 孪生</span>
             </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="demo-vr-teleop" aria-selected="true"><span data-lang="en">VR Teleop</span><span data-lang="zh">VR 遥操</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-food-3dgs" aria-selected="false"><span data-lang="en">3DGS Sim</span><span data-lang="zh">3DGS 孪生</span></button>
+            </div>
           </div>
           <p class="demo-desc" data-lang="en">
-            Asynchronous rotation-constrained Pinocchio IK (&lt;200 ms latency) on Unitree G1-D, executing a full bimanual pick-and-place cycle—grasping a steamed bun from the cabinet with red tongs and placing it cleanly onto the plate.
+            Asynchronous rotation-constrained Pinocchio IK (&lt;200 ms latency) on Unitree G1-D for food-service bimanual grasping with tongs, paired with its Isaac Sim + 3DGS closed-loop tabletop digital twin.
           </p>
           <p class="demo-desc" data-lang="zh">
-            基于旋转约束异步 Pinocchio 逆运动学（延迟 &lt;200 ms），在 Unitree G1-D 上完成完整双臂抓放闭环：持夹自保温柜夹取包点并稳妥放入白盘中。
+            基于旋转约束异步 Pinocchio 逆运动学（延迟 &lt;200 ms）在 Unitree G1-D 上完成餐饮双臂持夹抓放采集，并配套同一工位的 Isaac Sim + 3DGS 桌面闭环数字孪生。
           </p>
         </article>
 
