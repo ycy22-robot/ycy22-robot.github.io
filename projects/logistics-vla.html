@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bimanual Humanoid Logistics Manipulation &amp; 2× Execution Speedup — Changyu Yue</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-title-en="Bimanual Humanoid Logistics Manipulation &amp; 2× Execution Speedup — Changyu Yue" data-title-zh="双臂人形物流分拣 0→1 与 2× 加速真机闭环 — 岳昌宇">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span data-lang="en">Changyu Yue</span><span data-lang="zh">岳昌宇</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#projects"><span data-lang="en">&larr; Projects</span><span data-lang="zh">&larr; 返回主页</span></a>
+      <a href="#comparison"><span data-lang="en">1&times; vs. 2&times;</span><span data-lang="zh">加速对比</span></a>
+      <a href="#rollouts"><span data-lang="en">Rollouts</span><span data-lang="zh">真机作业</span></a>
+      <a href="#teleop"><span data-lang="en">Teleop &amp; RTC</span><span data-lang="zh">遥操与 RTC</span></a>
+      <a href="#real2sim"><span data-lang="en">DAgger &amp; Real2Sim</span><span data-lang="zh">纠错与孪生</span></a>
+      <a href="#infra"><span data-lang="en">Infrastructure</span><span data-lang="zh">数采基建</span></a>
+      <span class="nav-sep">|</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+        <span>/</span>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="container">
+      <h1 class="proj-title">
+        <span data-lang="en">Bimanual Humanoid Logistics Manipulation &amp; 2&times; Execution Speedup</span>
+        <span data-lang="zh">双臂人形物流分拣 0&rarr;1 与 2&times; 加速真机闭环</span>
+      </h1>
+      <p class="proj-subtitle">
+        <span data-lang="en">Deterministic VR teleoperation, automated data curation, full &pi;0.5 fine-tuning with real-time action chunking, online HG-DAgger, and Isaac Sim + 3DGS synthesis on Unitree G1-D</span>
+        <span data-lang="zh">高实时 VR 异步遥操、自动化数据质控、&pi;0.5 全量微调与实时动作块平滑、在线 HG-DAgger 纠错与 3DGS 数字孪生</span>
+      </p>
+      <p class="proj-authors">Changyu Yue (岳昌宇) · Unitree Robotics / Tsinghua University</p>
+      <div class="pill-bar">
+        <a class="pill-btn" href="#comparison"><span data-lang="en">1&times; vs. 2&times; Speedup</span><span data-lang="zh">1&times; vs. 2&times; 对比</span></a>
+        <a class="pill-btn outline" href="#rollouts"><span data-lang="en">Continuous Sorting</span><span data-lang="zh">连续分拣视频</span></a>
+        <a class="pill-btn outline" href="#teleop"><span data-lang="en">VR Teleop &amp; RTC</span><span data-lang="zh">VR 遥操与 RTC</span></a>
+        <a class="pill-btn outline" href="#real2sim"><span data-lang="en">HG-DAgger &amp; Real2Sim</span><span data-lang="zh">HG-DAgger 与孪生</span></a>
+        <a class="pill-btn outline" href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">返回主页</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
+      <p class="abstract-text" data-lang="en">
+        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires tight coordination across teleoperation latency, recording determinism, dataset curation, and smooth real-time policy execution. On Unitree G1-D (supporting both parallel grippers and 3-finger dexterous hands), I built the full stack from scratch: low-latency (&lt;200 ms) VR asynchronous inverse-kinematics teleoperation lifting 50 Hz loop stability from 16% to 84% (30 Hz camera frame drops &le;1%), automated frame quality control, kinematically constrained trajectory speedup (1.37&times;), and relative-takeover HG-DAgger. Across 1,800+ real episodes, full fine-tuning of &pi;0.5 paired with real-time action chunking (&gt;90% smoother boundaries) and 2&times; accelerated stride execution cut active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel.
+      </p>
+      <p class="abstract-text" data-lang="zh">
+        双臂人形机器人在密集混堆物流分拣中落地，需要打通遥操延迟、数采确定性、数据治理与实时动作平滑执行的全链路。在 Unitree G1-D（兼容双夹爪与三指灵巧手）上，我从 0 搭建低延迟（&lt;200 ms）VR 异步逆运动学遥操与数采管线，将 50 Hz 采样稳定率由 16% 提升至 84%（30 Hz 丢帧 &le;1%）；构建自动化帧级质控、运动学约束提速（1.37&times;）与相对接管 HG-DAgger 纠错闭环。累计 1,800+ 条真机数据完成 &pi;0.5 全量微调与实时动作块平滑衔接（平滑度提升 90%+），2&times; 加速闭环将混堆翻包活跃周期由 7–10 s 缩至约 4–6 s/件。
+      </p>
+    </div>
+  </section>
+
+  <!-- 1x vs 2x SIDE-BY-SIDE COMPARISON & UNEDITED LONG ROLLOUT TABS -->
+  <section class="section" id="comparison">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">1&times; Baseline vs. 2&times; Accelerated Closed-Loop Execution</span><span data-lang="zh">1&times; 原速基线 vs. 2&times; 加速真机闭环同屏对比</span></h2>
+      <div data-tabs>
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab-btn="cmp-side" aria-selected="true"><span data-lang="en">1&times; vs. 2&times; Real-Time (2 vs. 4 Flips / 20 s)</span><span data-lang="zh">1&times; vs. 2&times; 同屏实时对比（20 s 内 2 件 vs. 4 件）</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="cmp-2x-long" aria-selected="false"><span data-lang="en">2&times; Accelerated Unedited (58 s, 10 Flips)</span><span data-lang="zh">2&times; 加速一镜到底（58 s，10 连翻）</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="cmp-1x-long" aria-selected="false"><span data-lang="en">1&times; Baseline Unedited (70 s, 8 Flips)</span><span data-lang="zh">1&times; 原速一镜到底（70 s，8 连翻）</span></button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="cmp-side">
+          <figure class="media-fig">
+            <video controls autoplay muted loop playsinline poster="../assets/logistics/logistics_1x_vs_2x.jpg">
+              <source src="../assets/logistics/logistics_1x_vs_2x.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <strong><span data-lang="en">Synchronized 1.0&times; Real-Time Wall-Clock Comparison (Unitree G1-D Head View)</span><span data-lang="zh">严格 1.0&times; 实时同屏对比（Unitree G1-D 头视视角）</span></strong> —
+              <span data-lang="en">Both panels play at true 1.0&times; real-time wall-clock speed: left (1&times; baseline) completes 2 clean flips (1 box + 1 pouch) in 20 s; right (2&times; accelerated) completes 4 consecutive mixed flips (pouch &rarr; box &rarr; box &rarr; pouch) in 20 s on the same workstation.</span>
+              <span data-lang="zh">左右画面均严格按 1.0&times; 真实墙钟速度播放：左（1&times; 基线）20 s 内完成 2 件翻包（1 纸盒 + 1 软包）；右（2&times; 加速）同一工位 20 s 内连续完成 4 件混堆翻包（软包 &rarr; 纸盒 &rarr; 纸盒 &rarr; 软包）。</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="cmp-2x-long">
+          <figure class="media-fig">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/logistics/logistics_2x_long_hd.jpg">
+              <source src="../assets/logistics/logistics_2x_long_hd.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <strong><span data-lang="en">2&times; Accelerated Unedited HD Rollout (960&times;666, 58.2 s, True 1.0&times; Real-Time)</span><span data-lang="zh">2&times; 加速高清一镜到底实拍（960&times;666，58.2 s，严格 1.0&times; 实时）</span></strong> —
+              <span data-lang="en">Unedited real-time (1.0&times;) first-person capture of 10 consecutive mixed label-up flips (4 cartons + 6 pouches) with zero jams or human intervention (~4–6 s/parcel).</span>
+              <span data-lang="zh">严格 1.0&times; 真实墙钟速度下连续完成 10 件混堆包裹面单朝上翻转（4 纸箱 + 6 软包），零卡顿、零人工介入，活跃周期约 4–6 s/件。</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="cmp-1x-long">
+          <figure class="media-fig">
+            <video controls muted loop playsinline preload="metadata" poster="../assets/logistics/logistics_1x_long.jpg">
+              <source src="../assets/logistics/logistics_1x_long.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <strong><span data-lang="en">1&times; Nominal-Speed Unedited Baseline Rollout (640&times;444, 70.0 s, True 1.0&times; Real-Time)</span><span data-lang="zh">1&times; 原速基线一镜到底实拍（640&times;444，70.0 s，严格 1.0&times; 实时）</span></strong> —
+              <span data-lang="en">Unedited real-time (1.0&times;) &pi;0.5 baseline completing 8 consecutive first-try clean flips (4 cartons + 4 pouches) with zero jams or human intervention (~7–10 s/parcel).</span>
+              <span data-lang="zh">严格 1.0&times; 真实墙钟速度下 &pi;0.5 原速基线连续完成 8 件混堆包裹面单朝上翻转（4 纸箱 + 4 软包），零卡顿、零人工介入（约 7–10 s/件）。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THIRD-PERSON CONTINUOUS SORTING GRID -->
+  <section class="section" id="rollouts">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Third-Person Continuous Sorting Rollouts</span><span data-lang="zh">第三视角双臂连续自主分拣</span></h2>
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline poster="../assets/logistics/logistics_sort_pouches_3rd.jpg">
+            <source src="../assets/logistics/logistics_sort_pouches_3rd.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Continuous Deformable-Pouch Sorting (4 Consecutive Flips, 1&times; Real-Time)</span><span data-lang="zh">柔性快递袋连续翻面（连翻 4 件，1&times; 实时）</span></strong> —
+            <span data-lang="en">Full-HD third-person capture at true 1.0&times; real-time showing 4 uninterrupted deformable-pouch flips on Unitree G1-D with zero stalls.</span>
+            <span data-lang="zh">高清第三视角 1.0&times; 实时实拍：Unitree G1-D 连续完成 4 件柔性快递袋双臂抓取与翻面，全程无停顿。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline preload="metadata" poster="../assets/logistics/logistics_2x_long_3rd.jpg">
+            <source src="../assets/logistics/logistics_2x_long_3rd.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Extended Mixed Pouches &amp; Carton Sorting (31.0 s, 7 Consecutive Flips, 1&times; Real-Time)</span><span data-lang="zh">软包与纸箱长时段连续分拣（31.0 s，连翻 7 件，1&times; 实时）</span></strong> —
+            <span data-lang="en">Unedited third-person capture at true 1.0&times; real-time completing 7 consecutive flips (6 deformable pouches followed by 1 rigid cardboard box) with zero idle stalls and smooth real-time action chunking.</span>
+            <span data-lang="zh">严格 1.0&times; 实时第三视角一镜到底实拍：无停顿连续完成 7 件混堆包裹翻面（6 件柔性软包 + 1 件硬质纸箱），实时动作块衔接柔顺自然。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOW-LATENCY VR TELEOPERATION & RTC -->
+  <section class="section" id="teleop">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Low-Latency VR Teleoperation &amp; Real-Time Action Chunking</span><span data-lang="zh">低延迟 VR 遥操与实时动作块真机部署</span></h2>
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/teleop_vr_demo.jpg">
+            <source src="../assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span data-lang="en"><strong>Low-Latency PICO VR Bimanual Teleoperation (&lt;200 ms)</strong> — Asynchronous rotation-constrained Pinocchio IK executing a full pick-and-place cycle on Unitree G1-D: grasping a steamed bun from the cabinet with red tongs and placing it cleanly onto the plate.</span>
+            <span data-lang="zh"><strong>低延迟 PICO VR 双臂遥操（&lt;200 ms）</strong> — 基于旋转约束异步 Pinocchio IK，在 Unitree G1-D 上完成完整双臂抓放流程：持夹自保温柜夹取包点并稳妥放入盘中。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/rtc_deploy_demo.jpg">
+            <source src="../assets/teleop/rtc_deploy_demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span data-lang="en"><strong>&pi;0.5 + Real-Time Action Chunking (RTC) Rollout</strong> — Autonomous bimanual pick-and-place on the real Unitree G1-D workstation with &gt;90% smoother chunk transitions.</span>
+            <span data-lang="zh"><strong>&pi;0.5 + 实时动作块（RTC）自主闭环</strong> — 真实 Unitree G1-D 工位自主抓取与放置，块间动作衔接平滑度提升 90%+。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE HG-DAGGER & REAL2SIM -->
+  <section class="section" id="real2sim">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Online HG-DAgger &amp; Real2Sim 3DGS Synthesis</span><span data-lang="zh">在线 HG-DAgger 纠错与 Real2Sim 3DGS 数字孪生</span></h2>
+
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline poster="../assets/teleop/hg_dagger_demo.jpg">
+            <source src="../assets/teleop/hg_dagger_demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Online HG-DAgger Intervention &amp; Autonomous Recovery</span><span data-lang="zh">在线 HG-DAgger 人工接管与自主恢复闭环</span></strong> —
+            <span data-lang="en">Complete real-robot sequence: autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; progressive handoff &rarr; autonomous post-handoff box flip and reset.</span>
+            <span data-lang="zh">完整真机闭环演示：自主卡滞 &rarr; 零跳变相对位姿 VR 接管纠错 &rarr; 渐进交还 &rarr; 交还后机器人自主完成翻箱与复位。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video controls muted loop playsinline poster="../assets/logistics/real2sim_3dgs.jpg">
+            <source src="../assets/logistics/real2sim_3dgs.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Isaac Sim + 3DGS Workstation</span><span data-lang="zh">Isaac Sim + 3DGS 真实工位重建</span></strong> —
+            <span data-lang="en">Pure-camera closed-loop code policy lifting randomized-placement success from 50% to 80%.</span>
+            <span data-lang="zh">纯相机闭环代码策略将随机摆放抓取成功率由 50% 提升至 80%。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video controls muted loop playsinline poster="../assets/logistics/sim_real_mix.jpg">
+            <source src="../assets/logistics/sim_real_mix.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span data-lang="en"><strong>Randomized Conveyor Parcel-Feed Digital Twin (Isaac Sim)</strong> — Multi-SKU continuous conveyor physics simulation supporting digital-twin setup and synthetic dataset generation.</span>
+            <span data-lang="zh"><strong>Isaac Sim 随机连续供包数字孪生场景</strong> — 多规格包裹连续供料物理仿真环境，用于工位数字孪生与合成数据搭建。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/logistics/gs_real_vs_render.png" alt="Real workstation camera view versus calibrated 3DGS render" data-cap-en="Real workstation camera view vs. calibrated 3DGS render" data-cap-zh="真机工位相机画面 vs. 标定 3DGS 渲染对比">
+          <figcaption>
+            <strong><span data-lang="en">Real Camera vs. 3DGS Render</span><span data-lang="zh">真机相机画面 vs. 3DGS 标定渲染</span></strong> —
+            <span data-lang="en">Photorealistic workstation alignment for scalable synthetic data generation (click to zoom).</span>
+            <span data-lang="zh">高保真工位外观对齐，支撑大规模合成数据生成（点击放大）。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCISE 4-ROW INFRASTRUCTURE TABLE -->
+  <section class="section" id="infra">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Deterministic Teleoperation &amp; Data Infrastructure</span><span data-lang="zh">高实时遥操与数采基建指标</span></h2>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th><span data-lang="en">Subsystem</span><span data-lang="zh">子系统</span></th>
+              <th><span data-lang="en">Engineering Solution</span><span data-lang="zh">核心方案</span></th>
+              <th class="num"><span data-lang="en">Measured Result</span><span data-lang="zh">实测指标</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VR Async IK Teleoperation</td>
+              <td><span data-lang="en">Rotation-constrained asynchronous Pinocchio IK for dual arms + waist/lift</span><span data-lang="zh">基于 VR 的旋转约束异步逆运动学（双臂 + 腰部 + 升降）</span></td>
+              <td class="num">&lt;200 ms latency</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>50 Hz Deterministic Logging</td>
+              <td><span data-lang="en">Decoupled worker pipeline with monotonic pacing &amp; 250 Hz ring buffer</span><span data-lang="zh">异步解耦流水线、单调时钟节拍与 250 Hz 零分配环形缓冲</span></td>
+              <td class="num">16% &rarr; 84% (GC 51.8&rarr;7.3 ms)</td>
+            </tr>
+            <tr>
+              <td>30 Hz Multi-Camera Sync &amp; QC</td>
+              <td><span data-lang="en">Timestamp-aligned multi-stream capture with automated frame quality control</span><span data-lang="zh">多相机时间戳对齐采集与自动化帧级质控</span></td>
+              <td class="num">3.2% &rarr; &le;1% drop</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Speedup &amp; Action Chunking</td>
+              <td><span data-lang="en">Kinematically constrained resampling + real-time action chunking</span><span data-lang="zh">运动学约束时间重采样 + 实时动作块平滑衔接</span></td>
+              <td class="num">1.37&times; / &gt;90% smoother</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <span data-lang="en"><strong>Scope Note:</strong> The ~4–6 s/parcel throughput measures active parcel-flipping cycles on the calibrated workstation (excluding upstream conveyor replenishment wait time). Pushing 50 Hz compliance from 84% to hard microsecond determinism requires moving the innermost recording loop into C++ real-time threads.</span>
+        <span data-lang="zh"><strong>统计边界说明：</strong>约 4–6 s/件严格对应标定工位上翻包作业的活跃周期（不含上游供包等待时间）。在 Python 编排层将 50 Hz 稳定率由 16% 提至 84% 后，若需微秒级硬实时确定性，需将最内层采集循环下沉至 C++ 实时线程。</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="../index.html">&larr; <span data-lang="en">Back to Homepage</span><span data-lang="zh">返回主页</span></a>
+    <a href="state-vla-idm.html"><span data-lang="en">Next: Policy–Control Decoupling &amp; Safe Speedup &rarr;</span><span data-lang="zh">下一项目：策略—控制解耦与安全加速 &rarr;</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

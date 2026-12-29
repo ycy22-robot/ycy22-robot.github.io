@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curved-Surface Contact Mechanics &amp; Compliant Force Control (Ph.D.) — Changyu Yue</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-title-en="Curved-Surface Contact Mechanics &amp; Compliant Force Control (Ph.D.) — Changyu Yue" data-title-zh="博士课题：复杂曲面接触力学建模与柔顺力控 — 岳昌宇">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span data-lang="en">Changyu Yue</span><span data-lang="zh">岳昌宇</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#projects"><span data-lang="en">&larr; Projects</span><span data-lang="zh">&larr; 返回主页</span></a>
+      <a href="#results"><span data-lang="en">Results</span><span data-lang="zh">量化结果</span></a>
+      <a href="#gallery"><span data-lang="en">Experiments</span><span data-lang="zh">实验图集</span></a>
+      <a href="#papers"><span data-lang="en">Papers</span><span data-lang="zh">发表论文</span></a>
+      <span class="nav-sep">|</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+        <span>/</span>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="container">
+      <h1 class="proj-title">
+        <span data-lang="en">Curved-Surface Contact Mechanics, Stiffness Planning &amp; Compliant Force Control</span>
+        <span data-lang="zh">博士课题：复杂曲面接触力学建模、刚度规划与模型辅助柔顺力控</span>
+      </h1>
+      <p class="proj-subtitle">
+        <span data-lang="en">Ph.D. Dissertation · National Civil Aircraft Precision Manipulation Program · Tsinghua University</span>
+        <span data-lang="zh">清华大学博士学位论文课题 · 国家级民机专项科研项目</span>
+      </p>
+      <p class="proj-authors">Changyu Yue (岳昌宇), Advisor: Prof. Liwen Guan · Tsinghua University</p>
+      <div class="pill-bar">
+        <a class="pill-btn" href="#results"><span data-lang="en">Quantitative Results</span><span data-lang="zh">核心量化结果</span></a>
+        <a class="pill-btn outline" href="#gallery"><span data-lang="en">5 Publication Figures</span><span data-lang="zh">5 张核心机理与实验图</span></a>
+        <a class="pill-btn outline" href="#papers"><span data-lang="en">4 First-Author Papers</span><span data-lang="zh">4 篇一作论文</span></a>
+        <a class="pill-btn outline" href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">返回主页</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSTRACT & BRIDGE TO ROBOT LEARNING -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Abstract &amp; Bridge to Robot Learning</span><span data-lang="zh">研究摘要与具身操作衔接</span></h2>
+      <p class="abstract-text" data-lang="en">
+        Compliant tool–surface interaction on complex curved workpieces involves coupled compression–shear deformation, actuator lag, stiffness variation across joint configurations, and nonlinear material removal. Across four first-author peer-reviewed papers, my Ph.D. dissertation builds a unified physical pipeline spanning analytical flexible contact modeling, model-assisted closed-loop compliant force tracking, hierarchical dynamic programming for redundancy stiffness optimization, residual-driven bilevel path–dwell planning, and physics-informed neural surface quality prediction.
+      </p>
+      <p class="abstract-text" data-lang="en">
+        <strong>Bridge to Embodied AI:</strong> Contact-rich learned policies fail when they ignore local compliance, finite actuator bandwidth, and contact constraints. The physical intuition built in this dissertation directly guided my real-robot embodied AI work—preventing torque spikes during high-speed pushing/flipping contacts with a real-time forward torque limiter, and accounting for finite arm bandwidth in generative action policies.
+      </p>
+
+      <p class="abstract-text" data-lang="zh">
+        复杂曲面柔性接触作业同时耦合压缩—剪切变形、执行器滞后、构型刚度变化与非线性材料去除。本博士课题围绕 4 篇第一作者同行评审论文，贯通倾斜柔性接触力学建模、模型辅助闭环柔顺力控、层次化动态规划冗余刚度优化、残差驱动路径—驻留双层优化以及物理先验神经网络（PINN）表面质量预测，为接触丰富操作与力觉控制奠定物理机理基础。
+      </p>
+      <p class="abstract-text" data-lang="zh">
+        <strong>与现代机器人学习的直接衔接：</strong>当学习型策略忽略局部接触柔顺性、执行器带宽与接触约束时，接触丰富操作极易失稳。本课题沉淀的接触物理直觉直接迁移至我在宇树科技的具身研究：针对高速推、翻接触瞬间的力矩冲击设计实时正向力矩限幅模块，并在生成式动作策略中显式考虑机械臂响应带宽限制。
+      </p>
+    </div>
+  </section>
+
+  <!-- QUANTITATIVE RESULTS TABLE -->
+  <section class="section" id="results">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Quantitative Results</span><span data-lang="zh">四支柱核心量化结果</span></h2>
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th><span data-lang="en">Research Pillar</span><span data-lang="zh">研究模块</span></th>
+              <th><span data-lang="en">Method &amp; Validation Scope</span><span data-lang="zh">核心方法与验证范围</span></th>
+              <th class="num"><span data-lang="en">Result</span><span data-lang="zh">实测 / 仿真指标</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Flexible Contact Mechanics</td>
+              <td><span data-lang="en">Apparent structural modulus for tilted flexible discs; real curved-surface force &amp; pressure-film tests</span><span data-lang="zh">表观结构模量刻画压缩—剪切耦合；真实复杂曲面六维力与压敏膜实验</span></td>
+              <td class="num">RMSE 6.23 &rarr; 1.51 N (&minus;75.8%)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Model-Assisted Force Control</td>
+              <td><span data-lang="en">Local stiffness feedforward + feedback compliance; planar &amp; curved-surface simulation under lag/mismatch/noise</span><span data-lang="zh">局部刚度前馈形变映射 + 闭环柔顺反馈；滞后/失配/噪声下的平面与曲面仿真</span></td>
+              <td class="num">&minus;38% RMSE vs. PID</td>
+            </tr>
+            <tr>
+              <td>Redundancy Stiffness Planning</td>
+              <td><span data-lang="en">Composite stiffness index + hierarchical dynamic programming generating C&sup2; smooth trajectories</span><span data-lang="zh">复合刚度指标 + 层次化动态规划生成 C&sup2; 光滑关节轨迹</span></td>
+              <td class="num">+31.7% stiffness; &minus;2 orders jump</td>
+            </tr>
+            <tr>
+              <td>Bilevel Path–Dwell Opt.</td>
+              <td><span data-lang="en">Residual-driven bilevel coupling of path spacing and dwell velocity (submitted); sim &amp; CMM tests</span><span data-lang="zh">残差驱动路径—驻留双层优化（在投）；仿真与三坐标（CMM）实测验证</span></td>
+              <td class="num">&minus;60.7% sim / &minus;17.5% CMM</td>
+            </tr>
+            <tr>
+              <td>Physics-Informed NN (PINN)</td>
+              <td><span data-lang="en">Contact-removal physics embedded in loss with dynamic weighting; real surface roughness tests</span><span data-lang="zh">去除机理嵌入损失函数与动态调权；真实表面粗糙度测试</span></td>
+              <td class="num">MRE 3.263% (&le;0.03 &mu;m)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 PUBLICATION-GRADE EXPERIMENTAL & ANALYTICAL FIGURES -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Physical Experiments &amp; Validation Gallery</span><span data-lang="zh">实验装置与机理验证图集（5 张核心图）</span></h2>
+      <p class="section-note" data-lang="en">Click any figure to inspect full resolution.</p>
+      <p class="section-note" data-lang="zh">点击任意图片可放大查看高清细节。</p>
+
+      <figure class="media-fig" style="margin-bottom:20px;">
+        <img class="fig-img" src="../assets/phd/bilevel_graphical_abstract.png" alt="Residual-driven bilevel path and dwell optimization graphical abstract">
+        <figcaption><strong><span data-lang="en">Featured Framework: Residual-Driven Bilevel Path–Dwell Optimization</span><span data-lang="zh">核心架构图：残差驱动路径—驻留双层优化框架</span></strong> — <span data-lang="en">Couples path spacing and dwell velocity to cut removal error by 60.7% in simulation and 17.5% on CMM-measured workpieces.</span><span data-lang="zh">协同耦合路径间距与驻留速度，去除误差仿真降 60.7%，三坐标（CMM）实测降 17.5%。</span></figcaption>
+      </figure>
+
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <img class="fig-img cover" src="../assets/phd/planning_exp_setup.jpg" alt="Redundancy stiffness planning and robotic machining validation rig">
+          <figcaption><strong><span data-lang="en">1. Redundancy Stiffness &amp; Trajectory Verification Rig</span><span data-lang="zh">1. 冗余刚度规划与轨迹验证平台</span></strong> — <span data-lang="en">Physical verification of hierarchical DP C&sup2; trajectories (+31.7% stiffness).</span><span data-lang="zh">层次化动态规划 C&sup2; 光滑轨迹与综合刚度提升（+31.7%）验证平台。</span></figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img cover" src="../assets/phd/zmap_setup.jpg" alt="Curved-surface Z-map geometry acquisition and calibration fixture">
+          <figcaption><strong><span data-lang="en">2. Z-Map Geometry &amp; Contact Calibration Fixture</span><span data-lang="zh">2. Z-map 曲面几何与接触标定工装</span></strong> — <span data-lang="en">Controlled inclination and curvature sweeps for contact model validation.</span><span data-lang="zh">多倾角、多曲率扫频验证接触力学模型的标定工装。</span></figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/phd/zmap_force_3d.png" alt="3D Z-map curved-surface contact force validation">
+          <figcaption><strong><span data-lang="en">3. 3D Z-Map Contact Force Prediction</span><span data-lang="zh">3. 三维 Z-map 曲面接触力重构</span></strong> — <span data-lang="en">Cuts real curved-surface force RMSE from 6.23 to 1.51 N (&minus;75.8%, <em>JMP</em> Q1 TOP).</span><span data-lang="zh">真实曲面接触力预测 RMSE 由 6.23 降至 1.51 N（&minus;75.8%，<em>JMP</em> Q1 TOP）。</span></figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/phd/icmae_force_tracking.png" alt="Contact model assisted force tracking simulation results vs PID">
+          <figcaption><strong><span data-lang="en">4. Model-Assisted Force Tracking vs. PID (Simulation)</span><span data-lang="zh">4. 模型辅助柔顺力控 vs. PID（仿真）</span></strong> — <span data-lang="en">&minus;38% mean force-tracking RMSE under lag &amp; mismatch (<em>IEEE ICMAE 2026 Best Paper</em>).</span><span data-lang="zh">强滞后与模型失配下平均力跟踪 RMSE 降 38%（<em>IEEE ICMAE 2026 Best Paper</em>）。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 LINKED PAPERS -->
+  <section class="section" id="papers">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Published First-Author Papers</span><span data-lang="zh">本课题已发表第一作者论文</span></h2>
+      <div class="pub-list">
+        <article class="pub-item">
+          <div class="pub-idx">[1]</div>
+          <div>
+            <h3 class="pub-title">Modeling and mechanism analysis of robotic grinding with tilted flexible discs on curved surfaces</h3>
+            <div class="pub-venue"><em>Journal of Manufacturing Processes</em>, 2026, 172: 1272&ndash;1288. (SCI Q1 TOP, IF 7.8)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.1016/j.jmapro.2026.06.017" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026modeling">BibTeX</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[2]</div>
+          <div>
+            <h3 class="pub-title">Contact Model Assisted Force Tracking Control for Robotic Grinding on Curved Surfaces</h3>
+            <div class="pub-venue"><em>Proc. 17th IEEE ICMAE</em>, 2026, pp. 263&ndash;268. (EI · <span class="pub-award">Best Paper &amp; Best Oral Presentation</span>)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.1109/ICMAE70752.2026.11709391" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026icmae">BibTeX</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[3]</div>
+          <div>
+            <h3 class="pub-title">Redundancy optimization for robotic grinding on complex surfaces via hierarchical dynamic programming</h3>
+            <div class="pub-venue"><em>Machines</em>, 2026, 14(5): 473. (SCI Q2, IF 3.0)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.3390/machines14050473" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026redundancy">BibTeX</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[4]</div>
+          <div>
+            <h3 class="pub-title"><span data-lang="en">Grinding surface roughness prediction model based on physics-informed neural networks</span><span data-lang="zh">基于物理信息神经网络的打磨表面粗糙度预测模型</span></h3>
+            <div class="pub-venue"><em>Journal of Tsinghua University (Science and Technology)</em> / 《清华大学学报（自然科学版）》, 2025, 65(11): 2324&ndash;2333. (EI)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.16511/j.cnki.qhdxxb.2025.21.029" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2025pinn">BibTeX</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="../index.html">&larr; <span data-lang="en">Back to Homepage</span><span data-lang="zh">返回主页</span></a>
+    <a href="logistics-vla.html"><span data-lang="en">Next: Bimanual Logistics Manipulation &rarr;</span><span data-lang="zh">下一项目：双臂人形物流分拣 0&rarr;1 &rarr;</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

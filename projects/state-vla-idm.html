@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup — Changyu Yue</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-title-en="Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup — Changyu Yue" data-title-zh="跨底层策略—控制解耦（State-VLA + IDM）与接触安全加速 — 岳昌宇">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span data-lang="en">Changyu Yue</span><span data-lang="zh">岳昌宇</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#projects"><span data-lang="en">&larr; Projects</span><span data-lang="zh">&larr; 返回主页</span></a>
+      <a href="#benchmark"><span data-lang="en">Benchmark</span><span data-lang="zh">跨底层基准</span></a>
+      <a href="#plots"><span data-lang="en">Plots</span><span data-lang="zh">实机曲线</span></a>
+      <a href="#shield"><span data-lang="en">Torque Shield</span><span data-lang="zh">力矩护盾</span></a>
+      <span class="nav-sep">|</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+        <span>/</span>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="container">
+      <h1 class="proj-title">
+        <span data-lang="en">Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup</span>
+        <span data-lang="zh">跨底层策略—控制解耦（State-VLA + IDM）与接触安全加速</span>
+      </h1>
+      <p class="proj-subtitle">
+        <span data-lang="en">Controller-agnostic target state prediction, ~90 s per-joint inverse dynamics calibration, and causal forward torque safety limiting on Unitree G1-D</span>
+        <span data-lang="zh">面向多底层控制的策略—控制解耦、约 90 s 无关运动逆动力学标定与因果正向力矩安全护盾</span>
+      </p>
+      <p class="proj-authors">Changyu Yue (岳昌宇) · Unitree Robotics / Tsinghua University</p>
+      <div class="pill-bar">
+        <a class="pill-btn" href="#benchmark"><span data-lang="en">36-Run Benchmark</span><span data-lang="zh">36 组真机测试</span></a>
+        <a class="pill-btn outline" href="#plots"><span data-lang="en">12 Tracking Plots</span><span data-lang="zh">12 张跟踪曲线</span></a>
+        <a class="pill-btn outline" href="#shield"><span data-lang="en">Causal Torque Shield</span><span data-lang="zh">因果力矩护盾</span></a>
+        <a class="pill-btn outline" href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">返回主页</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
+      <p class="abstract-text" data-lang="en">
+        Command-space VLA policies implicitly bake low-level command filtering, actuator lag, and PD gains into their weights—causing tracking error to spike when executed faster or transferred to a different low-level controller. We decouple high-level target joint-state prediction from a lightweight per-joint inverse dynamics model (45 parameters/joint, 94 KB, &lt;1 ms) calibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs on Unitree G1-D, this cuts 2&times;/2.5&times; joint tracking error by 72%–90% and reduces high-lag dynamic 3D error from 32.0 to 7.2 mm with zero phase lag. Furthermore, during pushing and flipping contacts where free-space inverse models break down, we add a causal forward torque safety shield (0.25 ms CPU) that cuts 2&times; wrist overload (&gt;5 Nm) from 11.5% to 0.04%.
+      </p>
+      <p class="abstract-text" data-lang="zh">
+        传统命令空间 VLA 会将底层滤波滞后与 PD 刚度隐式耦合进策略权重，导致加速执行或切换底层控制器时跟踪误差倍增。本工作将高层“目标关节状态预测”与底层“轻量分关节逆动力学模型”（45 参数/关节、94 KB、&lt;1 ms）解耦，切换底层时仅需约 90 s 任务无关自由运动即可完成重标定。在 Unitree G1-D 上完成的 36 组跨底层真机测试中，2&times;/2.5&times; 加速下关节跟踪误差降低 72%–90%，大滞后底层动态 3D 误差由 32.0 降至 7.2 mm（零相位滞后）。针对推、翻包裹等接触碰撞瞬间逆模型易引发力矩冲击的问题，增加因果正向力矩安全护盾（0.25 ms CPU），在 2&times; 加速下将腕部过载率（&gt;5 Nm）由 11.5% 压至 0.04%。
+      </p>
+    </div>
+  </section>
+
+  <!-- 5-COLUMN BENCHMARK TABLE -->
+  <section class="section" id="benchmark">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">36-Run Zero-Leakage Cross-Controller Benchmark</span><span data-lang="zh">36 组零任务泄露跨底层真机基准</span></h2>
+      <p class="section-note" data-lang="en">Each controller's IDM is fitted solely on ~90 s of task-agnostic sinusoidal motion and evaluated zero-shot on unseen 3D circle and figure-8 trajectories.</p>
+      <p class="section-note" data-lang="zh">各底层 IDM 严格仅由约 90 s 任务无关正弦激励辨识，并在未见三维圆弧与八字轨迹上零样本实机评测。</p>
+
+      <figure class="media-fig" style="margin-bottom:22px;">
+        <video autoplay controls muted loop playsinline poster="../assets/state_idm/idm_circle_fig8_demo.jpg">
+          <source src="../assets/state_idm/idm_circle_fig8_demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <span data-lang="en"><strong>Real-Data 3D Tracking Animation (50 Hz Unitree G1-D Pinocchio FK Logs, 0.0000 mm Target Alignment):</strong> Direct playback comparing reused commands on the high-lag controller (140 ms lag, 32.0 / 25.0 mm 3D RMS on circle / figure-8) against recalibrated State-VLA + IDM (0 ms lag, 7.2 / 5.7 mm 3D RMS).</span>
+          <span data-lang="zh"><strong>实机数据三维跟踪动画（50 Hz Unitree G1-D Pinocchio FK 日志直接渲染，0.0000 mm 目标对齐）：</strong>直观对比大滞后底层上直接复用历史指令（140 ms 滞后，圆弧/八字 3D 误差 32.0 / 25.0 mm）与重标定 State-VLA + IDM（0 ms 滞后，7.2 / 5.7 mm）。</span>
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th><span data-lang="en">Controller &amp; Trajectory</span><span data-lang="zh">底层配置与轨迹</span></th>
+              <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
+              <th class="num"><span data-lang="en">Joint RMS (rad)</span><span data-lang="zh">关节 RMS</span></th>
+              <th class="num"><span data-lang="en">3D RMS (mm)</span><span data-lang="zh">动态 3D (mm)</span></th>
+              <th class="num"><span data-lang="en">Lag / Cut</span><span data-lang="zh">滞后 / 降幅</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nominal PD &middot; Circle 2&times;</td>
+              <td>Recorded Cmd</td>
+              <td class="num">0.0282</td>
+              <td class="num">8.15</td>
+              <td class="num">40 ms / &mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Nominal PD &middot; Circle 2&times;</td>
+              <td>State + IDM</td>
+              <td class="num">0.0080</td>
+              <td class="num">4.99</td>
+              <td class="num">0 ms / &minus;71.6%</td>
+            </tr>
+            <tr>
+              <td>Nominal PD &middot; Circle 2.5&times;</td>
+              <td>Recorded Cmd</td>
+              <td class="num">0.0453</td>
+              <td class="num">12.61</td>
+              <td class="num">40 ms / &mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Nominal PD &middot; Circle 2.5&times;</td>
+              <td>State + IDM</td>
+              <td class="num">0.0096</td>
+              <td class="num">5.96</td>
+              <td class="num">0 ms / &minus;78.8%</td>
+            </tr>
+            <tr>
+              <td>High-Lag (60 ms filter) &middot; Circle 2&times;</td>
+              <td>Cmd Transfer</td>
+              <td class="num">0.1047</td>
+              <td class="num">32.05</td>
+              <td class="num">140 ms / &mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>High-Lag (60 ms filter) &middot; Circle 2&times;</td>
+              <td>State + IDM</td>
+              <td class="num">0.0107</td>
+              <td class="num">7.16</td>
+              <td class="num">0 ms / &minus;89.8%</td>
+            </tr>
+            <tr>
+              <td>High-Lag (60 ms filter) &middot; Fig-8 2&times;</td>
+              <td>Cmd Transfer</td>
+              <td class="num">0.0899</td>
+              <td class="num">24.96</td>
+              <td class="num">140 ms / &mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>High-Lag (60 ms filter) &middot; Fig-8 2&times;</td>
+              <td>State + IDM</td>
+              <td class="num">0.0086</td>
+              <td class="num">5.68</td>
+              <td class="num">0 ms / &minus;90.4%</td>
+            </tr>
+            <tr>
+              <td>High-Stiffness (1.8&times; K<sub>p</sub>) &middot; Circle 2&times;</td>
+              <td>Cmd Transfer</td>
+              <td class="num">0.0521</td>
+              <td class="num">16.68</td>
+              <td class="num">60 ms / &mdash;</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>High-Stiffness (1.8&times; K<sub>p</sub>) &middot; Circle 2&times;</td>
+              <td>State + IDM</td>
+              <td class="num">0.0050</td>
+              <td class="num">3.43</td>
+              <td class="num">0 ms / &minus;90.4%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <span data-lang="en"><strong>Gripper Settling Bottleneck (33 Accelerated Pick-and-Place Runs):</strong> While arm tracking remained millimeter-accurate at 2&times; speed, fixed mechanical finger-closing time caused premature lifts. Gating lift progression on measured gripper convergence restores full 2&times; grasp reliability without slowing transit motion.</span>
+        <span data-lang="zh"><strong>夹爪闭合瓶颈诊断（33 组抓取加速回放）：</strong>2&times; 加速下机械臂轨迹已实现毫米级跟踪，但夹爪闭合存在不可等比缩短的固有机械响应时间。引入夹爪闭合收敛门控后，在不牺牲空程高速的前提下恢复 2&times; 抓取全通。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SVG PLOTS -->
+  <section class="section" id="plots">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Real-Robot Tracking Plots (12 Vector Figures)</span><span data-lang="zh">实机跟踪矢量图集（12 张 SVG）</span></h2>
+      <p class="section-note" data-lang="en">Click any plot to inspect full resolution.</p>
+      <p class="section-note" data-lang="zh">点击任意矢量图可放大查看细节。</p>
+
+      <div data-tabs>
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab-btn="tab-summary" aria-selected="true"><span data-lang="en">Summary (2)</span><span data-lang="zh">全局汇总（2）</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="tab-lag" aria-selected="false"><span data-lang="en">High-Lag Controller (3)</span><span data-lang="zh">大滞后底层（3）</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="tab-stiff" aria-selected="false"><span data-lang="en">High-Stiffness Controller (3)</span><span data-lang="zh">高刚度底层（3）</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="tab-nom" aria-selected="false"><span data-lang="en">Nominal Controller (4)</span><span data-lang="zh">标称底层（4）</span></button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="tab-summary">
+          <div class="media-grid-2">
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/summary_3d_rms_bars.svg" alt="End-effector 3D dynamic RMS summary across three physical controllers">
+              <figcaption><strong><span data-lang="en">End-Effector 3D Dynamic RMS</span><span data-lang="zh">末端 3D 动态误差汇总</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/summary_joint_rms_bars.svg" alt="Joint-space RMS reduction summary across three physical controllers">
+              <figcaption><strong><span data-lang="en">Joint-Space Tracking RMS Reduction</span><span data-lang="zh">关节空间跟踪误差降幅汇总</span></strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="tab-lag">
+          <div class="media-grid-3">
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp2_plantB_circle_2x.svg" alt="High-lag controller 2x circle trajectory">
+              <figcaption><strong><span data-lang="en">High-Lag &middot; Circle 2&times; (32.0 &rarr; 7.2 mm)</span><span data-lang="zh">大滞后 &middot; 圆弧 2&times;（32.0 &rarr; 7.2 mm）</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp2_plantB_circle_2x_timeseries.svg" alt="High-lag controller 2x circle joint time series">
+              <figcaption><strong><span data-lang="en">High-Lag &middot; Joint Time Series</span><span data-lang="zh">大滞后 &middot; 关节时间序列</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp2_plantB_fig8_2x.svg" alt="High-lag controller 2x figure-8 trajectory">
+              <figcaption><strong><span data-lang="en">High-Lag &middot; Figure-8 2&times; (&minus;90.4%)</span><span data-lang="zh">大滞后 &middot; 八字 2&times;（&minus;90.4%）</span></strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="tab-stiff">
+          <div class="media-grid-3">
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp3_plantC_circle_2x.svg" alt="High-stiffness controller 2x circle trajectory">
+              <figcaption><strong><span data-lang="en">High-Stiffness &middot; Circle 2&times; (16.7 &rarr; 3.4 mm)</span><span data-lang="zh">高刚度 &middot; 圆弧 2&times;（16.7 &rarr; 3.4 mm）</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp3_plantC_circle_2x_timeseries.svg" alt="High-stiffness controller 2x circle joint time series">
+              <figcaption><strong><span data-lang="en">High-Stiffness &middot; Joint Time Series</span><span data-lang="zh">高刚度 &middot; 关节时间序列</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp3_plantC_fig8_2x.svg" alt="High-stiffness controller 2x figure-8 trajectory">
+              <figcaption><strong><span data-lang="en">High-Stiffness &middot; Figure-8 2&times; (12.7 &rarr; 2.9 mm)</span><span data-lang="zh">高刚度 &middot; 八字 2&times;（12.7 &rarr; 2.9 mm）</span></strong></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="tab-nom">
+          <div class="media-grid-2">
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp1_plantA_circle_2x.svg" alt="Nominal controller 2x circle trajectory">
+              <figcaption><strong><span data-lang="en">Nominal &middot; Circle 2&times; (&minus;71.6% RMS)</span><span data-lang="zh">标称底层 &middot; 圆弧 2&times;（&minus;71.6%）</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp1_plantA_circle_2x_timeseries.svg" alt="Nominal controller 2x circle joint time series">
+              <figcaption><strong><span data-lang="en">Nominal &middot; Circle 2&times; Time Series</span><span data-lang="zh">标称底层 &middot; 关节时间序列</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp1_plantA_circle_2.5x.svg" alt="Nominal controller 2.5x circle trajectory">
+              <figcaption><strong><span data-lang="en">Nominal &middot; Circle 2.5&times; (&minus;78.8% RMS)</span><span data-lang="zh">标称底层 &middot; 圆弧 2.5&times;（&minus;78.8%）</span></strong></figcaption>
+            </figure>
+            <figure class="media-fig">
+              <img class="fig-img" src="../assets/state_idm/exp1_plantA_fig8_2x.svg" alt="Nominal controller 2x figure-8 trajectory">
+              <figcaption><strong><span data-lang="en">Nominal &middot; Figure-8 2&times; (6.4 &rarr; 4.3 mm)</span><span data-lang="zh">标称底层 &middot; 八字 2&times;（6.4 &rarr; 4.3 mm）</span></strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT NON-INVERTIBILITY & CAUSAL FORWARD TORQUE SHIELD -->
+  <section class="section" id="shield">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Contact Non-Invertibility &amp; Causal Forward Torque Shield</span><span data-lang="zh">接触不可逆性与因果正向力矩安全护盾</span></h2>
+      <p class="abstract-text" data-lang="en">
+        While free-space joint dynamics are locally invertible, pushing or flipping a parcel against a table or bin wall means the same joint position can correspond to very different contact forces. Applying a free-space inverse model across contact impact causes torque spikes. We separate trajectory tracking from contact-force limiting using a lightweight causal forward torque predictor (0.25 ms CPU) that smoothly scales execution tempo and caps command margin before overload occurs.
+      </p>
+      <p class="abstract-text" data-lang="zh">
+        自由空间内关节动力学局部可逆，但在高速推、翻包裹触碰桌面或箱壁瞬间，同一关节位姿可能对应截然不同的接触力，直接套用逆模型会引发剧烈力矩冲击。我们将轨迹跟踪与接触力安全限幅分离，利用因果正向力矩预测模块（0.25 ms CPU）在过载发生前平滑降速并收紧指令裕度。
+      </p>
+
+      <div class="media-grid-2" style="margin-top:16px;">
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/speed_shield/fig_dm_vs_idm.svg" alt="Forward dynamics torque prediction versus inverse dynamics breakdown under contact" data-cap-en="Forward dynamics torque prediction vs. free-space IDM under contact" data-cap-zh="接触工况下正向力矩预测 vs. 自由空间逆模型对比">
+          <figcaption>
+            <strong><span data-lang="en">Forward Torque Prediction vs. IDM Under Contact</span><span data-lang="zh">接触工况下正向力矩预测 vs. 逆模型对比</span></strong> —
+            <span data-lang="en">Causal forward dynamics stays accurate across impact where inverse-only tracking spikes (click to zoom).</span>
+            <span data-lang="zh">碰撞瞬间逆模型失准时，因果正向动力学仍保持高精度力矩预测（点击放大）。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/speed_shield/fig_multitempo_steerability.svg" alt="Multi-tempo execution speed steerability and wrist torque safety margin" data-cap-en="Multi-tempo speed steerability with causal forward torque shield" data-cap-zh="因果力矩护盾下的多倍速可调性与腕部安全裕度">
+          <figcaption>
+            <strong><span data-lang="en">Multi-Tempo Steerability &amp; Torque Margin</span><span data-lang="zh">多倍速可调性与腕部安全裕度</span></strong> —
+            <span data-lang="en">Smoothly steers execution speed while bounding wrist torque below the 5 Nm safety threshold.</span>
+            <span data-lang="zh">在连续调节执行倍速的同时将腕部力矩稳定约束于 5 Nm 安全阈值以内。</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap" style="margin-top:18px;">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th><span data-lang="en">Causal Forward Torque Shield Metric (2&times; Contact Speedup)</span><span data-lang="zh">因果正向力矩护盾指标（2&times; 接触加速）</span></th>
+              <th class="num"><span data-lang="en">Measured Result</span><span data-lang="zh">实测结果</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang="en">Forward Wrist Torque Prediction R&sup2;</span><span data-lang="zh">正向腕部力矩预测 R&sup2;</span></td>
+              <td class="num">0.9258</td>
+            </tr>
+            <tr>
+              <td><span data-lang="en">Overload Detection ROC-AUC</span><span data-lang="zh">力矩过载检测 ROC-AUC</span></td>
+              <td class="num">0.9818</td>
+            </tr>
+            <tr>
+              <td><span data-lang="en">Online CPU Inference Latency</span><span data-lang="zh">在线 CPU 推理耗时</span></td>
+              <td class="num">0.25 ms</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span data-lang="en">Wrist Torque Overload Rate (&gt;5 Nm)</span><span data-lang="zh">腕部力矩过载占比（&gt;5 Nm）</span></td>
+              <td class="num">11.5% &rarr; 0.04%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Limitations</span><span data-lang="zh">局限与后续方向</span></h2>
+      <ul class="clean-list">
+        <li data-lang="en">The per-joint linear ridge IDM assumes weakly coupled per-joint inertia in light-to-moderate payload regimes; heavy dynamic payloads (&gt;3 kg per arm) will benefit from coupled multi-joint dynamics features.</li>
+        <li data-lang="en">Integrating online causal torque shielding directly with closed-loop high-speed VLA policies across randomized heavy parcels remains an active next verification step beyond the 2&times; contact-braking trials.</li>
+        <li data-lang="zh">当前分关节岭回归 IDM 假设中轻负载下关节间耦合较弱，扩展至单臂 &gt;3 kg 重载时需引入多关节耦合动力学特征。</li>
+        <li data-lang="zh">因果正向力矩护盾已在 2&times; 接触制动实机中验证过载压降，与随机重物高速 VLA 闭环策略的全天候联动是下一步推进重点。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="../index.html">&larr; <span data-lang="en">Back to Homepage</span><span data-lang="zh">返回主页</span></a>
+    <a href="uniencoder.html"><span data-lang="en">Next: UniEncoder Sim2Real &rarr;</span><span data-lang="zh">下一项目：UniEncoder 视觉对齐 &rarr;</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

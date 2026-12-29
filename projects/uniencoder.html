@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniEncoder: Calibration-Tolerant Sim-to-Real Visual Alignment — Changyu Yue</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-title-en="UniEncoder: Calibration-Tolerant Sim-to-Real Visual Alignment — Changyu Yue" data-title-zh="UniEncoder：抗相机偏移的仿真到真机视觉对齐 — 岳昌宇">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html"><span data-lang="en">Changyu Yue</span><span data-lang="zh">岳昌宇</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#projects"><span data-lang="en">&larr; Projects</span><span data-lang="zh">&larr; 返回主页</span></a>
+      <a href="#videos"><span data-lang="en">Real-Robot Videos</span><span data-lang="zh">真机对比视频</span></a>
+      <a href="#overview"><span data-lang="en">Overview</span><span data-lang="zh">核心思路</span></a>
+      <a href="#benchmarks"><span data-lang="en">Benchmarks</span><span data-lang="zh">基准曲线</span></a>
+      <span class="nav-sep">|</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+        <span>/</span>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="container">
+      <h1 class="proj-title">
+        <span data-lang="en">UniEncoder: Calibration-Tolerant Sim-to-Real Visual Alignment</span>
+        <span data-lang="zh">UniEncoder：抗相机偏移的仿真到真机视觉对齐</span>
+      </h1>
+      <p class="proj-subtitle">
+        <span data-lang="en">Non-pixel-bound soft latent alignment on frozen vision encoders with zero real-side changes</span>
+        <span data-lang="zh">冻结视觉编码器上的非像素绑定软潜空间对齐（真机端零改动）</span>
+      </p>
+      <p class="proj-authors">Changyu Yue (岳昌宇) · Unitree Robotics / Tsinghua University</p>
+      <div class="pill-bar">
+        <a class="pill-btn" href="#videos"><span data-lang="en">Real G1-D Comparisons</span><span data-lang="zh">真机 G1-D 对比</span></a>
+        <a class="pill-btn outline" href="#overview"><span data-lang="en">High-Level Overview</span><span data-lang="zh">核心思路</span></a>
+        <a class="pill-btn outline" href="#benchmarks"><span data-lang="en">Benchmark Plots</span><span data-lang="zh">量化曲线</span></a>
+        <a class="pill-btn outline" href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">返回主页</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHORT 3-SENTENCE ABSTRACT -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
+      <p class="abstract-text" data-lang="en">
+        Pixel-paired visual Sim2Real alignment degrades severely whenever real-world camera mounting drifts by even a few dozen pixels. UniEncoder performs non-pixel-bound soft latent alignment directly on frozen vision encoders without modifying real-robot inference. Converging from a 40 s passive environment scan, it remains stable up to &plusmn;42 px camera drift, transfers zero-shot to cluttered real-robot rollouts on Unitree G1-D, and achieves 2.5–3.3&times; higher closed-loop success than pixel-aligned baselines in ManiSkill3.
+      </p>
+      <p class="abstract-text" data-lang="zh">
+        传统像素级 Sim2Real 视觉对齐在真实相机安装出现数十像素偏移时便会剧烈退化。UniEncoder 直接在冻结视觉编码器上进行非像素绑定的软潜空间对齐，且对真机推理链路零改动。仅需 40 s 静态环境扫描即可收敛，在高达 &plusmn;42 px 的相机偏移下保持稳定，并在 Unitree G1-D 真机杂乱场景与 ManiSkill3 闭环测试中（2.5–3.3&times; 成功率）显著优于像素对齐基线。
+      </p>
+    </div>
+  </section>
+
+  <!-- REAL UNITREE G1-D OOD COMPARISON VIDEOS (2x2 GRID) -->
+  <section class="section" id="videos">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Real Unitree G1-D OOD Comparison Videos</span><span data-lang="zh">真机 Unitree G1-D 泛化对比视频</span></h2>
+      <p class="section-note" data-lang="en">Side-by-side real-robot rollouts comparing frozen baselines, pixel-aligned baselines, and soft latent alignment under zero-shot OOD perturbations.</p>
+      <p class="section-note" data-lang="zh">真机同场景对比：冻结编码器基线、像素对齐基线与软潜空间对齐在零样本 OOD 扰动下的闭环表现。</p>
+
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline poster="../assets/uniencoder/compare_01_ood_clutter_8items_poster.jpg">
+            <source src="../assets/uniencoder/compare_01_ood_clutter_8items.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">1. 8-Item Unseen Clutter (Zero Real Demos)</span><span data-lang="zh">1. 8 物体未见杂乱桌面（零真机遥操）</span></strong> —
+            <span data-lang="en">Pixel-aligned baselines drift or slip mid-air under dense distractors, while soft latent alignment locks cleanly onto the target and completes placement.</span>
+            <span data-lang="zh">密集干扰物下像素对齐基线出现漂移或滑脱，软潜空间对齐稳定锁定目标并完成抓放。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline poster="../assets/uniencoder/compare_02_offgrid_spatial_youtiao_poster.jpg">
+            <source src="../assets/uniencoder/compare_02_offgrid_spatial_youtiao.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">2. Far-Left Spatial OOD Target</span><span data-lang="zh">2. 边缘位置空间外推测试</span></strong> —
+            <span data-lang="en">When an unseen object is placed far off-grid, pixel alignment is distracted by the container while soft latent alignment stays centered across head and wrist views.</span>
+            <span data-lang="zh">未见物体置于远离训练区的边缘位置时，像素对齐易受容器干扰，软潜空间对齐在头/腕双视角均保持对中。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline poster="../assets/uniencoder/compare_03_zeroshot_youtiao_3obj_poster.jpg">
+            <source src="../assets/uniencoder/compare_03_zeroshot_youtiao_3obj.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">3. Zero-Shot Unseen Object Transfer</span><span data-lang="zh">3. 零样本未见物体抓取迁移</span></strong> —
+            <span data-lang="en">Raw frozen and shifted pixel baselines miss by ~3 cm on an unseen food item, whereas soft latent alignment achieves a dead-center grasp into the target box.</span>
+            <span data-lang="zh">在未见物体上，原始冻结特征与偏移像素基线均偏离约 3 cm，软潜空间对齐实现居中抓取与准确落盒。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video class="contain-tall" controls muted loop playsinline poster="../assets/uniencoder/compare_04_bg_whitepaper_ood_poster.jpg">
+            <source src="../assets/uniencoder/compare_04_bg_whitepaper_ood.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">4. Boundary Stress Test: Extreme White Background</span><span data-lang="zh">4. 边界压力测试：极端白色高反差背景</span></strong> —
+            <span data-lang="en">Honest failure-mode boundary: under abrupt bright-white tabletop contrast, wrist attention centers early before drifting ~1.7 cm at closure.</span>
+            <span data-lang="zh">诚实边界展示：在突变的纯白高反差桌面下，腕部前期对中但在闭合瞬间仍存在约 1.7 cm 偏移。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGH-LEVEL OVERVIEW (3 SHORT NON-LEAKY BULLETS) -->
+  <section class="section" id="overview">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">High-Level Overview</span><span data-lang="zh">核心设计原则</span></h2>
+      <ul class="clean-list">
+        <li data-lang="en"><strong>Frozen Encoder Spatial Preservation:</strong> Operates directly on spatial patch representations of frozen vision backbones (DINOv2 / SigLIP), retaining pre-trained geometric structure without retraining the encoder.</li>
+        <li data-lang="en"><strong>Drift-Tolerant Soft Latent Alignment:</strong> Replaces rigid pixel-to-pixel pairing with soft spatial alignment in latent space, staying flat up to &plusmn;42 px camera shift while converging from a 40 s passive scan.</li>
+        <li data-lang="en"><strong>Zero Real-Side Overhead:</strong> Alignment acts exclusively on the simulation branch during training; real-robot deployment runs the unmodified frozen vision encoder with zero extra inference cost.</li>
+
+        <li data-lang="zh"><strong>冻结编码器空间结构保留：</strong>直接作用于冻结视觉主干（DINOv2 / SigLIP）的空间特征网格，完整保留预训练几何先验。</li>
+        <li data-lang="zh"><strong>抗漂移软潜空间对齐：</strong>以潜空间软对应替代脆弱的像素一一配对，仅凭 40 s 静态扫描即可收敛，并在 &plusmn;42 px 相机偏移下保持稳定。</li>
+        <li data-lang="zh"><strong>真机端零额外开销：</strong>对齐模块仅作用于训练期仿真分支，真机部署保持原始冻结视觉链路零改动、零延迟增量。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLEAN BENCHMARK PLOTS -->
+  <section class="section" id="benchmarks">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Benchmark Plots</span><span data-lang="zh">标定鲁棒性与小样本缩放曲线</span></h2>
+      <p class="section-note" data-lang="en">Click either figure to inspect full resolution.</p>
+      <p class="section-note" data-lang="zh">点击图片可放大查看高清细节。</p>
+      <div class="media-grid-2">
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/uniencoder/fig2_closedloop_and_calibration.png" alt="Closed-loop pick-and-place success and camera calibration mismatch robustness" data-cap-en="Closed-loop performance and camera calibration mismatch robustness (0 to 42 px)" data-cap-zh="闭环抓取成功率与 0–42 px 相机标定偏移鲁棒性">
+          <figcaption>
+            <strong><span data-lang="en">Closed-Loop &amp; Calibration Drift Robustness</span><span data-lang="zh">闭环成功率与标定偏移鲁棒性</span></strong> —
+            <span data-lang="en">Soft latent alignment remains flat across 0&rarr;42 px camera shift while pixel-paired baselines degrade sharply.</span>
+            <span data-lang="zh">0&rarr;42 px 相机偏移下软潜空间对齐保持平缓，而像素对齐误差急剧攀升。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <img class="fig-img" src="../assets/uniencoder/fig1_routeB_sim2real_scaling.png" alt="End-to-end flow policy real validation error and few-shot real scaling curve" data-cap-en="End-to-end policy zero-shot real error and few-shot sim-augmented scaling" data-cap-zh="端到端策略零样本真机误差与小样本仿真增广缩放曲线">
+          <figcaption>
+            <strong><span data-lang="en">Sim-Augmented Few-Shot Scaling</span><span data-lang="zh">仿真增广小样本缩放曲线</span></strong> —
+            <span data-lang="en">Sim-augmented training cuts real spatial OOD error and allows 6 real+sim episodes to outperform 12 real-only episodes.</span>
+            <span data-lang="zh">仿真增广显著压低真机空间外推误差，6 条真机+仿真即可超越 12 条纯真机表现。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS (2 BULLETS) -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Limitations</span><span data-lang="zh">局限与边界</span></h2>
+      <ul class="clean-list">
+        <li data-lang="en">Soft spatial alignment handles bounded mounting drift (validated up to &plusmn;42 px); extreme viewpoint rotations (e.g., 90&deg; remounting) still require geometric re-projection.</li>
+        <li data-lang="en">Extreme unseen background albedo shifts (such as bright white paper under direct glare) can still reduce close-range wrist contrast, motivating broader passive background diversity.</li>
+        <li data-lang="zh">软空间对齐适用于有界外参偏移（实测至 &plusmn;42 px），90&deg; 级大幅视角切换仍需先验几何重投影。</li>
+        <li data-lang="zh">极端高反差未见背景（如强反光纯白纸面）在近距离腕部视角下仍会影响局部对比度，后续需进一步丰富被动背景覆盖。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="../index.html">&larr; <span data-lang="en">Back to Homepage</span><span data-lang="zh">返回主页</span></a>
+    <a href="contact-force-control.html"><span data-lang="en">Next: Contact-Rich Manipulation &amp; Force Control &rarr;</span><span data-lang="zh">下一项目：复杂曲面接触力学与柔顺力控 &rarr;</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changyu Yue (岳昌宇) — Embodied AI &amp; Robotic Manipulation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-title-en="Changyu Yue (岳昌宇) — Embodied AI &amp; Robotic Manipulation" data-title-zh="岳昌宇 (Changyu Yue) — 具身智能与机器人操作研究主页">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span data-lang="en">Changyu Yue</span>
+      <span data-lang="zh">岳昌宇</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#projects"><span data-lang="en">Projects</span><span data-lang="zh">代表项目</span></a>
+      <a href="#demos"><span data-lang="en">Demos</span><span data-lang="zh">真机演示</span></a>
+      <a href="#publications"><span data-lang="en">Publications</span><span data-lang="zh">论文发表</span></a>
+      <a href="#experience"><span data-lang="en">Experience</span><span data-lang="zh">校企与教学</span></a>
+      <span class="nav-sep">|</span>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+        <span>/</span>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="hero-name">
+          <span data-lang="en">Changyu Yue <span class="hero-name-alt">岳昌宇</span></span>
+          <span data-lang="zh">岳昌宇 <span class="hero-name-alt">Changyu Yue</span></span>
+        </h1>
+        <p class="hero-affil">
+          <span data-lang="en">Ph.D. Candidate, Department of Mechanical Engineering, Tsinghua University (Exp. June 2027)</span>
+          <span data-lang="zh">清华大学机械工程系博士候选人（预计 2027 年 6 月毕业）</span>
+        </p>
+
+        <p class="hero-bio" data-lang="en">
+          I am a Ph.D. candidate at <strong>Tsinghua University</strong> (GPA 4.0/4.0, Rank 1/115), advised by Prof. Liwen Guan. My research bridges <strong>contact mechanics and compliant force control</strong> with <strong>modern robot learning</strong>—building embodied manipulation systems that execute fast, safely, and reliably on real physical hardware.
+        </p>
+        <p class="hero-bio" data-lang="en">
+          Currently, I am an <strong>AI Algorithm Intern at Unitree Robotics</strong>, leading 0-to-1 bimanual humanoid logistics manipulation across low-latency VR teleoperation, VLA post-training, cross-controller policy decoupling, contact-safe execution speedup, and calibration-tolerant Sim2Real. I have published <strong>5 first-author peer-reviewed papers</strong> (3 SCI incl. 2 Q1 TOP; 2 EI incl. <em>IEEE ICMAE 2026 Best Paper &amp; Best Oral</em>) and was a core member of the <strong>RoboCup 2025 Humanoid League World Runner-Up</strong> team.
+        </p>
+
+        <p class="hero-bio" data-lang="zh">
+          我是<strong>清华大学机械工程系</strong>博士候选人（GPA 4.0/4.0，排名 1/115），师从关立文教授。研究聚焦<strong>从接触物理建模与柔顺力控到真机可靠执行的具身操作策略</strong>，致力于让学习型策略在真实底层动力学与复杂接触约束下快速、安全、稳定地闭环运行。
+        </p>
+        <p class="hero-bio" data-lang="zh">
+          目前在<strong>宇树科技</strong>担任 AI 算法实习生，牵头双臂人形物流分拣从 0 到 1 整体技术推进，贯通高实时 VR 遥操数采、VLA 全量微调闭环、跨底层策略—控制解耦、接触安全加速与抗标定漂移 Sim2Real。累计发表<strong>第一作者论文 5 篇</strong>（SCI 3 篇含 2 篇 Q1 TOP，EI 2 篇含 <em>IEEE ICMAE 2026 Best Paper &amp; Best Oral</em>），并作为核心成员获 <strong>RoboCup 2025 人形世界杯世界亚军</strong>。
+        </p>
+
+        <div class="hero-links">
+          <a href="mailto:yuecy22@mails.tsinghua.edu.cn"><span data-lang="en">Email</span><span data-lang="zh">邮箱</span></a>
+          <span class="sep">/</span>
+          <a href="assets/cv/Changyu_Yue_CV_20261228.pdf" target="_blank" rel="noopener noreferrer"><span data-lang="en">CV (PDF)</span><span data-lang="zh">英文简历 (PDF)</span></a>
+          <span class="sep">/</span>
+          <a href="https://orcid.org/0009-0009-1283-6087" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <span class="sep">/</span>
+          <a href="https://www.researchgate.net/profile/Changyu-Yue/research" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        </div>
+      </div>
+
+      <div class="hero-portrait">
+        <img src="assets/portrait/changyu_yue.jpg" alt="Portrait of Changyu Yue">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: SELECTED PROJECTS (4 FLAGSHIP ROWS) -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Selected Projects</span><span data-lang="zh">代表性研究项目</span></h2>
+
+      <div class="research-list">
+        <!-- Project 1: Logistics VLA -->
+        <article class="research-row">
+          <div class="research-media">
+            <a href="projects/logistics-vla.html">
+              <video autoplay muted loop playsinline poster="assets/logistics/logistics_1x_vs_2x.jpg">
+                <source src="assets/logistics/logistics_1x_vs_2x.mp4" type="video/mp4">
+              </video>
+            </a>
+          </div>
+          <div>
+            <h3 class="research-title">
+              <a href="projects/logistics-vla.html">
+                <span data-lang="en">Bimanual Humanoid Logistics Manipulation &amp; 2&times; Execution Speedup</span>
+                <span data-lang="zh">双臂人形物流分拣 0&rarr;1 与 2&times; 加速真机闭环</span>
+              </a>
+            </h3>
+            <div class="research-meta">
+              <span data-lang="en">Unitree Robotics · Unitree G1-D · Dual Grippers &amp; 3-Finger Hands · 1,800+ Real Episodes</span>
+              <span data-lang="zh">宇树科技 · Unitree G1-D · 双夹爪与三指灵巧手 · 1,800+ 条真机数据</span>
+            </div>
+            <p class="research-desc" data-lang="en">
+              Built the full bimanual manipulation pipeline from scratch—low-latency (&lt;200 ms) VR teleoperation, deterministic 50 Hz logging (stability 16%&rarr;84%, 30 Hz drop &le;1%), automated data quality control, and online HG-DAgger across 1,800+ real episodes. Deployed full fine-tuning of &pi;0.5 with real-time action chunking (&gt;90% smoother boundaries), cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel at 2&times; execution tempo.
+            </p>
+            <p class="research-desc" data-lang="zh">
+              从 0 搭建低延迟（&lt;200 ms）VR 遥操与高确定性 50 Hz 数采管线（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）、自动化帧级质控与在线 HG-DAgger 纠错闭环，累计覆盖 1,800+ 条真机数据。落地 &pi;0.5 全量微调与实时动作块平滑衔接（平滑度提升 90%+），2&times; 加速下将混堆翻包活跃周期由 7–10 s 缩至约 4–6 s/件。
+            </p>
+            <div class="inline-links">
+              <a href="projects/logistics-vla.html"><span data-lang="en">Project Page (Real &amp; Sim Videos)</span><span data-lang="zh">项目详情页（含真机与仿真视频）</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: State-VLA + IDM -->
+        <article class="research-row">
+          <div class="research-media contain">
+            <a href="projects/state-vla-idm.html">
+              <video autoplay muted loop playsinline poster="assets/state_idm/idm_circle_fig8_demo.jpg">
+                <source src="assets/state_idm/idm_circle_fig8_demo.mp4" type="video/mp4">
+              </video>
+            </a>
+          </div>
+          <div>
+            <h3 class="research-title">
+              <a href="projects/state-vla-idm.html">
+                <span data-lang="en">Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup</span>
+                <span data-lang="zh">跨底层策略—控制解耦（State-VLA + IDM）与接触安全加速</span>
+              </a>
+            </h3>
+            <div class="research-meta">
+              <span data-lang="en">Unitree Robotics · Unitree G1-D · 36 Cross-Controller Real-Robot Runs</span>
+              <span data-lang="zh">宇树科技 · Unitree G1-D · 36 组跨底层真机测试</span>
+            </div>
+            <p class="research-desc" data-lang="en">
+              Decouples high-level target joint-state prediction from a lightweight per-joint inverse dynamics model recalibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs, this cuts 2&times;/2.5&times; joint error by 72%–90% with zero phase lag (high-lag 3D error 32.0&rarr;7.2 mm), while a real-time causal forward torque shield (&lt;1 ms) reduces 2&times; contact wrist overload from 11.5% to 0.04%.
+            </p>
+            <p class="research-desc" data-lang="zh">
+              将高层目标关节状态预测与底层轻量分关节逆动力学模型（IDM）解耦，切换底层仅需约 90 s 任务无关自由运动即可完成重标定。在 36 组跨底层真机测试中将 2&times;/2.5&times; 关节误差降低 72%–90% 并实现零相位滞后（大滞后 3D 误差 32.0&rarr;7.2 mm），结合因果正向力矩护盾（&lt;1 ms）将 2&times; 接触腕部过载率由 11.5% 压至 0.04%。
+            </p>
+            <div class="inline-links">
+              <a href="projects/state-vla-idm.html"><span data-lang="en">Project Page (14 Real-Robot Plots)</span><span data-lang="zh">项目详情页（含 14 张实机曲线）</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: UniEncoder (STRICTLY RESTRAINED) -->
+        <article class="research-row">
+          <div class="research-media">
+            <a href="projects/uniencoder.html">
+              <video class="bottom-focus" autoplay muted loop playsinline poster="assets/uniencoder/compare_01_ood_clutter_8items_poster.jpg">
+                <source src="assets/uniencoder/compare_01_ood_clutter_8items.mp4" type="video/mp4">
+              </video>
+            </a>
+          </div>
+          <div>
+            <h3 class="research-title">
+              <a href="projects/uniencoder.html">
+                <span data-lang="en">UniEncoder: Calibration-Tolerant Sim-to-Real Visual Alignment</span>
+                <span data-lang="zh">UniEncoder：抗相机偏移的仿真到真机视觉对齐</span>
+              </a>
+            </h3>
+            <div class="research-meta">
+              <span data-lang="en">Unitree Robotics · Frozen Vision Encoders · Real Unitree G1-D &amp; ManiSkill3</span>
+              <span data-lang="zh">宇树科技 · 冻结视觉编码器 · 真机 G1-D 与 ManiSkill3</span>
+            </div>
+            <p class="research-desc" data-lang="en">
+              Rigid pixel-paired Sim2Real alignment breaks quickly under realistic camera mounting drift. UniEncoder performs non-pixel-bound soft latent alignment on frozen vision encoders with zero real-side changes. It stays stable up to &plusmn;42 px camera drift, converges from a 40 s passive scan, and achieves 2.5–3.3&times; higher closed-loop success in ManiSkill3.
+            </p>
+            <p class="research-desc" data-lang="zh">
+              传统像素级 Sim2Real 视觉对齐在真实相机安装偏移下极易失效。UniEncoder 在冻结视觉编码器上进行非像素绑定的软潜空间对齐，真机端零改动即可部署。在 &plusmn;42 px 偏移下保持稳定，仅需 40 s 静态扫描即可收敛，并在 ManiSkill3 中实现 2.5–3.3&times; 闭环成功率。
+            </p>
+            <div class="inline-links">
+              <a href="projects/uniencoder.html"><span data-lang="en">Project Page (Real G1-D Comparison Videos)</span><span data-lang="zh">项目详情页（含真机 G1-D 对比视频）</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: PhD Contact-Rich Manipulation -->
+        <article class="research-row">
+          <div class="research-media contain">
+            <a href="projects/contact-force-control.html">
+              <img src="assets/phd/planning_exp_setup.jpg" alt="Curved-surface contact mechanics and compliant force control experimental schematic">
+            </a>
+          </div>
+          <div>
+            <h3 class="research-title">
+              <a href="projects/contact-force-control.html">
+                <span data-lang="en">Contact-Rich Manipulation &amp; Compliant Force Control on Complex Curved Surfaces</span>
+                <span data-lang="zh">复杂曲面接触力学建模与柔顺力控（博士课题）</span>
+              </a>
+            </h3>
+            <div class="research-meta">
+              <span data-lang="en">Tsinghua University Ph.D. Dissertation · National Civil Aircraft Precision Manipulation Program</span>
+              <span data-lang="zh">清华大学博士课题 · 国家级民机专项科研项目</span>
+            </div>
+            <p class="research-desc" data-lang="en">
+              Establishes an apparent-modulus tilted flexible contact model cutting real curved-surface force RMSE from 6.23 to 1.51 N (&minus;75.8%, <em>JMP</em> Q1 TOP) and model-assisted compliant force control reducing force-tracking RMSE by 38% vs. PID under lag and mismatch (<em>IEEE ICMAE 2026 Best Paper</em>). Further integrates hierarchical DP stiffness planning (+31.7% stiffness), bilevel path–dwell optimization, and physics-informed neural surface prediction.
+            </p>
+            <p class="research-desc" data-lang="zh">
+              提出表观结构模量倾斜柔性曲面接触力模型，将真实曲面接触力 RMSE 由 6.23 降至 1.51 N（&minus;75.8%，<em>JMP</em> Q1 TOP）；提出滞后与失配下的模型辅助闭环柔顺力控，仿真平均力跟踪 RMSE 较 PID 降 38%（<em>IEEE ICMAE 2026 Best Paper</em>），并贯通层次化 DP 冗余刚度规划（+31.7%）、双层路径—驻留优化与 PINN 表面质量预测。
+            </p>
+            <div class="inline-links">
+              <a href="projects/contact-force-control.html"><span data-lang="en">Project Page</span><span data-lang="zh">项目详情页</span></a>
+              <span class="sep">/</span>
+              <a href="https://doi.org/10.1016/j.jmapro.2026.06.017" target="_blank" rel="noopener noreferrer"><span data-lang="en">JMP Paper</span><span data-lang="zh">JMP 论文</span></a>
+              <span class="sep">/</span>
+              <a href="https://doi.org/10.1109/ICMAE70752.2026.11709391" target="_blank" rel="noopener noreferrer"><span data-lang="en">ICMAE Paper</span><span data-lang="zh">ICMAE 论文</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SELECTED REAL-ROBOT DEMOS & VISUAL HIGHLIGHTS (2x4 VIDEO GRID) -->
+  <section class="section" id="demos">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Selected Real-Robot Demos &amp; Visual Highlights</span><span data-lang="zh">精选真机演示与算法视觉亮点</span></h2>
+
+      <div class="demo-grid">
+        <!-- Demo 1 (Row 1 Left): Logistics 1x Nominal Speed Long Rollout + 1x vs. 2x -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="demo-log-1x">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_1x_long.jpg">
+              <source src="assets/logistics/logistics_1x_long.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-log-cmp">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_1x_vs_2x.jpg">
+              <source src="assets/logistics/logistics_1x_vs_2x.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">1&times; Nominal-Speed Humanoid Parcel Flipping (70 s Unedited)</span>
+              <span data-lang="zh">1&times; 原速双臂人形物流翻包（70 秒一镜到底）</span>
+            </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="demo-log-1x" aria-selected="true"><span data-lang="en">1&times; Long (70 s)</span><span data-lang="zh">1&times; 长实拍 (70 s)</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-log-cmp" aria-selected="false"><span data-lang="en">1&times; vs. 2&times;</span><span data-lang="zh">1&times; vs. 2&times;</span></button>
+            </div>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Unedited 70 s real-time (1.0&times;) &pi;0.5 baseline rollout on Unitree G1-D: 8 consecutive label-up flips (4 cartons, 4 pouches) with zero jams or human intervention (~7–10 s/parcel).
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            Unitree G1-D 真实 1.0&times; 实时 70 秒一镜到底原速基线：零卡顿、零人工介入连续完成 8 件混堆包裹翻面（4 纸箱 + 4 软包，约 7–10 s/件）。
+          </p>
+        </article>
+
+        <!-- Demo 2 (Row 1 Right): Logistics 2x Accelerated Long Rollout + 3rd-Person (31 s) + 3DGS Sim -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="demo-log-2x">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_2x_long_hd.jpg">
+              <source src="assets/logistics/logistics_2x_long_hd.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-log-3rd">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_2x_long_3rd.jpg">
+              <source src="assets/logistics/logistics_2x_long_3rd.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-log-3dgs">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/real2sim_3dgs.jpg">
+              <source src="assets/logistics/real2sim_3dgs.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">2&times; Accelerated Humanoid Parcel Flipping (58 s Unedited HD)</span>
+              <span data-lang="zh">2&times; 加速双臂人形物流翻包（58 秒高清一镜到底）</span>
+            </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="demo-log-2x" aria-selected="true"><span data-lang="en">2&times; HD (58 s)</span><span data-lang="zh">2&times; 高清 (58 s)</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-log-3rd" aria-selected="false"><span data-lang="en">3rd-Person (31 s)</span><span data-lang="zh">第三视角 (31 s)</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-log-3dgs" aria-selected="false"><span data-lang="en">3DGS Sim</span><span data-lang="zh">3DGS 孪生</span></button>
+            </div>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Unedited 58 s real-time (1.0&times;) accelerated rollout: 10 consecutive mixed flips in less time than 8 flips at 1&times; (~4–6 s/parcel), plus 31 s third-person sorting and Isaac Sim + 3DGS twin.
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            真实 1.0&times; 实时 58 秒一镜到底加速实拍：更短时间内连续完成 10 件混堆翻包（活跃周期约 4–6 s/件），附 31 秒第三视角连续分拣与 Isaac Sim + 3DGS 工位孪生。
+          </p>
+        </article>
+
+        <!-- Demo 3: PICO VR Bimanual Teleoperation -->
+        <article class="demo-item">
+          <video controls muted loop playsinline preload="metadata" poster="assets/teleop/teleop_vr_demo.jpg">
+            <source src="assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
+          </video>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">Low-Latency PICO VR Bimanual Teleoperation (G1-D)</span>
+              <span data-lang="zh">低延迟 PICO VR 双臂遥操作采集（Unitree G1-D）</span>
+            </h3>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Asynchronous rotation-constrained Pinocchio IK (&lt;200 ms latency) on Unitree G1-D, executing a full bimanual pick-and-place cycle—grasping a steamed bun from the cabinet with red tongs and placing it cleanly onto the plate.
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            基于旋转约束异步 Pinocchio 逆运动学（延迟 &lt;200 ms），在 Unitree G1-D 上完成完整双臂抓放闭环：持夹自保温柜夹取包点并稳妥放入白盘中。
+          </p>
+        </article>
+
+        <!-- Demo 2: Online HG-DAgger & RTC Deployment (Tabs) -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="demo-dagger">
+            <video controls muted loop playsinline preload="metadata" poster="assets/teleop/hg_dagger_demo.jpg">
+              <source src="assets/teleop/hg_dagger_demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-rtc">
+            <video controls muted loop playsinline preload="metadata" poster="assets/teleop/rtc_deploy_demo.jpg">
+              <source src="assets/teleop/rtc_deploy_demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">Online HG-DAgger Takeover &amp; Real-Time Action Chunking</span>
+              <span data-lang="zh">在线 HG-DAgger 零跳变接管与实时动作块部署</span>
+            </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="demo-dagger" aria-selected="true"><span data-lang="en">HG-DAgger</span><span data-lang="zh">在线接管</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-rtc" aria-selected="false"><span data-lang="en">RTC Rollout</span><span data-lang="zh">RTC 闭环</span></button>
+            </div>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Full online HG-DAgger cycle on Unitree G1-D—autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; handback &rarr; autonomous post-handoff execution—paired with real-time action chunking (&gt;90% smoother boundaries).
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            Unitree G1-D 完整在线 HG-DAgger 纠错闭环（自主卡滞 &rarr; 零跳变相对位姿 VR 接管 &rarr; 交还后自主翻包执行），结合实时动作块平滑衔接（块间平滑度提升 90%+）完成连续真机闭环部署。
+          </p>
+        </article>
+
+        <!-- Demo 3: Skydive GUI Agent -->
+        <article class="demo-item">
+          <video controls muted loop playsinline poster="assets/demos/skydive_gui_agent.jpg">
+            <source src="assets/demos/skydive_gui_agent.mp4" type="video/mp4">
+          </video>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">Autonomous GUI-Agent Robot Control (Skydive &times; G1-D)</span>
+              <span data-lang="zh">通用 GUI Agent 自主操控真机（Skydive &times; Unitree G1-D）</span>
+            </h3>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            5&times; sped-up split-screen: a general-purpose GUI agent autonomously operates our multi-view browser remote controller to complete end-to-end sausage grasp-and-place on real Unitree G1-D with zero task-specific training.
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            5&times; 加速同屏演示：通用 GUI Agent 全程自主操作多视角网页遥控界面，在零任务微调条件下驱动真实 Unitree G1-D 完成抓取烤肠并放入盘中。
+          </p>
+        </article>
+
+        <!-- Demo 4: Anisotropic Flow Matching (3D Square / 28-DoF Adroit / G1-D Fusion / Can / PushT) -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="afm-square">
+            <video controls muted loop playsinline preload="metadata" poster="assets/demos/afm_robomimic_square.jpg">
+              <source src="assets/demos/afm_robomimic_square.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="afm-adroit">
+            <video controls muted loop playsinline preload="metadata" poster="assets/demos/afm_adroit_door.jpg">
+              <source src="assets/demos/afm_adroit_door.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="afm-g1d">
+            <video controls muted loop playsinline preload="metadata" poster="assets/demos/afm_g1d_fusion.jpg">
+              <source src="assets/demos/afm_g1d_fusion.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="afm-can">
+            <video controls muted loop playsinline preload="metadata" poster="assets/demos/afm_robomimic_can.jpg">
+              <source src="assets/demos/afm_robomimic_can.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="afm-pusht">
+            <video controls muted loop playsinline preload="metadata" poster="assets/demos/pusht_flow_comparison.jpg">
+              <source src="assets/demos/pusht_flow_comparison.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">Anisotropic Flow Matching under Noisy Teleoperation</span>
+              <span data-lang="zh">噪声遥操下的各向异性流匹配闭环对比</span>
+            </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="afm-square" aria-selected="true"><span data-lang="en">Square 3D</span><span data-lang="zh">3D 装配</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="afm-adroit" aria-selected="false"><span data-lang="en">Adroit 28-DoF</span><span data-lang="zh">灵巧手开门</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="afm-g1d" aria-selected="false"><span data-lang="en">G1-D Fusion</span><span data-lang="zh">G1-D 融合</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="afm-can" aria-selected="false"><span data-lang="en">Can 3D</span><span data-lang="zh">3D 抓放</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="afm-pusht" aria-selected="false">PushT</button>
+            </div>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Closed-loop comparisons across 3D contact assembly (Robomimic Square &amp; Can), 28-DoF dexterous hand door opening (Adroit), and 14-DoF Unitree G1-D vision–IMU fusion from noisy demonstrations without clean supervision.
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            覆盖 3D 精密接触装配（Robomimic Square / Can）、28 自由度灵巧手开门（Adroit）与 14 自由度 Unitree G1-D 视觉–IMU 融合闭环对比，在零干净真值监督下显著抑制有色噪声与高频抖动。
+          </p>
+        </article>
+
+        <!-- Demo 5: Tsinghua Embodied AI Challenge (Pick / Insert Tabs) -->
+        <article class="demo-item" data-tabs>
+          <div class="tab-panel active" data-tab-panel="demo-pick">
+            <video controls muted loop playsinline poster="assets/challenge/pick_demo.jpg">
+              <source src="assets/challenge/pick_demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tab-panel" data-tab-panel="demo-insert">
+            <video controls muted loop playsinline poster="assets/challenge/insert_demo.jpg">
+              <source src="assets/challenge/insert_demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">Bimanual Pick &amp; Precision Insertion (Tsinghua Challenge, 2/46)</span>
+              <span data-lang="zh">双臂抓放与精密插孔（清华具身挑战赛，2/46）</span>
+            </h3>
+            <div class="mini-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab-btn="demo-pick" aria-selected="true"><span data-lang="en">Pick</span><span data-lang="zh">抓放</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-insert" aria-selected="false"><span data-lang="en">Insertion</span><span data-lang="zh">插孔</span></button>
+            </div>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            Contact-segment post-training, time-reversed insertion trajectory synthesis, and online DAgger lifted real-robot dual-arm success from ~20% to 45%+ (2nd Prize, 2/46).
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            结合关键接触段后训练、时间倒放插孔样本合成与在线 DAgger，将双臂真机成功率由约 20% 提升至 45%+（二等奖，2/46）。
+          </p>
+        </article>
+
+        <!-- Demo 6: RoboCup Localization -->
+        <article class="demo-item">
+          <video controls muted loop playsinline poster="assets/robocup/localization_demo.jpg">
+            <source src="assets/robocup/localization_demo.mp4" type="video/mp4">
+          </video>
+          <div class="demo-head">
+            <h3 class="demo-title">
+              <span data-lang="en">RoboCup Humanoid League Localization (2025 World Runner-Up)</span>
+              <span data-lang="zh">RoboCup 人形世界杯自主定位（2025 世界亚军）</span>
+            </h3>
+          </div>
+          <p class="demo-desc" data-lang="en">
+            0-to-1 particle-filter field localization fusing visual landmarks, gait odometry, IMU, and visual odometry across live humanoid matches on multiple robot platforms.
+          </p>
+          <p class="demo-desc" data-lang="zh">
+            从 0 构建粒子滤波赛场全局定位系统，融合场地视觉关键点、步态里程计、IMU 与视觉里程计，在多代人形平台实战验证。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PEER-REVIEWED PUBLICATIONS -->
+  <section class="section" id="publications">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Peer-Reviewed Publications</span><span data-lang="zh">已发表论文（均为第一作者）</span></h2>
+
+      <div class="pub-list">
+        <article class="pub-item">
+          <div class="pub-idx">[1]</div>
+          <div>
+            <h3 class="pub-title">Modeling and mechanism analysis of robotic grinding with tilted flexible discs on curved surfaces</h3>
+            <div class="pub-authors"><strong>Changyu Yue</strong>, Jihui Han, Bokai Liu, Boming Liu, Liwen Guan</div>
+            <div class="pub-venue"><em>Journal of Manufacturing Processes</em>, 2026, 172: 1272&ndash;1288. (SCI Q1 TOP, IF 7.8)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.1016/j.jmapro.2026.06.017" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026modeling">BibTeX</button>
+              <span class="sep">/</span>
+              <a href="projects/contact-force-control.html"><span data-lang="en">Project Page</span><span data-lang="zh">项目页</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[2]</div>
+          <div>
+            <h3 class="pub-title">Accurate and robust state estimation for Stewart platform via error state Kalman filter with IMU and leg length fusion</h3>
+            <div class="pub-authors"><strong>Changyu Yue</strong>, Jinzheng Liu, Liwen Guan</div>
+            <div class="pub-venue"><em>Mechanism and Machine Theory</em>, 2025, 218: 106297. (SCI Q1 TOP, IF 5.9 · <span data-lang="en">simulation-validated: 0.077 ms/step, 42&times; faster than iterative FK</span><span data-lang="zh">仿真验证：单步 0.077 ms，较迭代正解提速 42&times;</span>)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.1016/j.mechmachtheory.2025.106297" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2025stewart">BibTeX</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[3]</div>
+          <div>
+            <h3 class="pub-title">Contact Model Assisted Force Tracking Control for Robotic Grinding on Curved Surfaces</h3>
+            <div class="pub-authors"><strong>Changyu Yue</strong>, Liwen Guan</div>
+            <div class="pub-venue"><em>Proc. 17th IEEE ICMAE</em>, 2026, pp. 263&ndash;268. (EI · <span class="pub-award">Best Paper &amp; Best Oral Presentation</span> · <span data-lang="en">planar &amp; curved-surface simulation: &minus;38% mean force-tracking RMSE vs. PID</span><span data-lang="zh">平面与曲面仿真：较 PID 平均力跟踪 RMSE 降 38%</span>)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.1109/ICMAE70752.2026.11709391" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026icmae">BibTeX</button>
+              <span class="sep">/</span>
+              <a href="projects/contact-force-control.html"><span data-lang="en">Project Page</span><span data-lang="zh">项目页</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[4]</div>
+          <div>
+            <h3 class="pub-title">Redundancy optimization for robotic grinding on complex surfaces via hierarchical dynamic programming</h3>
+            <div class="pub-authors"><strong>Changyu Yue</strong>, Boming Liu, Bokai Liu, Liwen Guan</div>
+            <div class="pub-venue"><em>Machines</em>, 2026, 14(5): 473. (SCI Q2, IF 3.0 · <span data-lang="en">+31.7% composite stiffness, C&sup2; smooth trajectory</span><span data-lang="zh">综合刚度提升 31.7%，C&sup2; 光滑轨迹</span>)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.3390/machines14050473" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2026redundancy">BibTeX</button>
+              <span class="sep">/</span>
+              <a href="projects/contact-force-control.html"><span data-lang="en">Project Page</span><span data-lang="zh">项目页</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-idx">[5]</div>
+          <div>
+            <h3 class="pub-title">
+              <span data-lang="en">Grinding surface roughness prediction model based on physics-informed neural networks</span>
+              <span data-lang="zh">基于物理信息神经网络的打磨表面粗糙度预测模型</span>
+            </h3>
+            <div class="pub-authors">
+              <span data-lang="en"><strong>Changyu Yue</strong>, Bokai Liu, Liwen Guan, Zhiyong Li, Yanbin Yao</span>
+              <span data-lang="zh"><strong>岳昌宇</strong>，刘博凯，关立文，李智勇，姚艳彬</span>
+            </div>
+            <div class="pub-venue"><em>Journal of Tsinghua University (Science and Technology)</em> / 《清华大学学报（自然科学版）》, 2025, 65(11): 2324&ndash;2333. (EI · MRE 3.263%, &le;0.03 &mu;m)</div>
+            <div class="inline-links">
+              <a href="https://doi.org/10.16511/j.cnki.qhdxxb.2025.21.029" target="_blank" rel="noopener noreferrer">DOI</a>
+              <span class="sep">/</span>
+              <button type="button" class="link-btn" data-bib-key="yue2025pinn">BibTeX</button>
+              <span class="sep">/</span>
+              <a href="projects/contact-force-control.html"><span data-lang="en">Project Page</span><span data-lang="zh">项目页</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INDUSTRY COLLABORATIONS & TEACHING TIMELINE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title"><span data-lang="en">Industry Collaborations &amp; Teaching</span><span data-lang="zh">校企合作与教学平台</span></h2>
+
+      <div class="timeline">
+        <!-- Xiaomi -->
+        <article class="timeline-row">
+          <div class="timeline-date">2025.09&ndash;2026.08</div>
+          <div>
+            <h3 class="timeline-title">
+              <span data-lang="en">Xiaomi Corporation (Industry–University Collaboration) — Humanoid Kinematic Calibration</span>
+              <span data-lang="zh">小米集团（校企合作项目）— 人形机器人全生命周期运动学标定</span>
+            </h3>
+            <p class="timeline-desc" data-lang="en">
+              Designed a 3-stage factory, maintenance, and user kinematic calibration pipeline for floating-base humanoids using laser trackers and onboard vision, reducing limb absolute positioning error by &gt;50% in &le;30 min and providing empirical parameter bounds for domain randomization (4 joint patent applications).
+            </p>
+            <p class="timeline-desc" data-lang="zh">
+              针对浮动基座与并联等效 URDF 特点，设计出厂/维护/用户三阶段标定流程，结合激光跟踪仪与机载视觉将上下肢末端绝对定位误差降低 50% 以上（单次 &le;30 分钟），实现免外设用户侧快标并向运控域随机化输出参数分布（共同申请专利 4 项）。
+            </p>
+          </div>
+        </article>
+
+        <!-- Huashu -->
+        <article class="timeline-row">
+          <div class="timeline-date">2024.06&ndash;2024.09</div>
+          <div>
+            <h3 class="timeline-title">
+              <span data-lang="en">Huashu Robotics — Compliant Force Control &amp; Human–Robot Interaction</span>
+              <span data-lang="zh">华数机器人 — 工业机器人精密力控与人机柔顺交互</span>
+            </h3>
+            <p class="timeline-desc" data-lang="en">
+              Diagnosed 3–5 Hz human–robot coupling instability during hand-guiding via frequency-domain analysis and redesigned the admittance controller, cutting real-robot drag oscillation amplitude by 90% and deploying into next-generation industrial robots.
+            </p>
+            <p class="timeline-desc" data-lang="zh">
+              通过频域分析定位拖动示教 3–5 Hz 人机低频耦合失稳根因，重构导纳控制器使真机拖动振荡幅值降低 90%，算法部署至企业新一代产品。
+            </p>
+            <div style="max-width:520px;">
+              <figure class="media-fig">
+                <video controls muted loop playsinline preload="metadata" poster="assets/industry/huashu_demo.jpg">
+                  <source src="assets/industry/huashu_demo.mp4" type="video/mp4">
+                </video>
+                <figcaption><span data-lang="en"><strong>Before vs. After Admittance Redesign</strong> — real-robot comparison cutting 3–5 Hz hand-guiding oscillation amplitude by 90%.</span><span data-lang="zh"><strong>导纳重构前后真机同屏对比</strong> — 消除 3–5 Hz 拖动振荡，振荡幅值降低 90%。</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- BlueSky -->
+        <article class="timeline-row">
+          <div class="timeline-date">2021.09&ndash;2022.09</div>
+          <div>
+            <h3 class="timeline-title">
+              <span data-lang="en">BlueSky Aviation — 14,000 kg Stewart Parallel Platform Dynamics &amp; State Estimation</span>
+              <span data-lang="zh">蓝天航空 — 14,000 kg Stewart 并联平台动力学控制与状态估计</span>
+            </h3>
+            <p class="timeline-desc" data-lang="en">
+              Built coupled electromechanical models and dynamics feedforward control reducing simulated tracking lag by 48%; developed a simulation-validated IMU + leg-length ESKF (0.077 ms/step, 42&times; faster than iterative FK; first-author Q1 TOP SCI paper).
+            </p>
+            <p class="timeline-desc" data-lang="zh">
+              建立 14,000 kg 级 Stewart 平台机电控耦合模型与动力学前馈控制，仿真动态响应延迟降 48%；拓展至 IMU 与支链长度融合 ESKF（仿真单步 0.077 ms，提速 42&times;），发表第一作者 Q1 TOP SCI 论文 1 篇。
+            </p>
+            <div style="max-width:520px;">
+              <figure class="media-fig">
+                <video controls muted loop playsinline preload="metadata" poster="assets/industry/stewart_demo.jpg">
+                  <source src="assets/industry/stewart_demo.mp4" type="video/mp4">
+                </video>
+                <figcaption><span data-lang="en"><strong>Simscape 6-DOF Coupled Electromechanical Dynamics Simulation</strong></span><span data-lang="zh"><strong>14,000 kg Stewart 平台机电控耦合仿真</strong></span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tsinghua 4V4 -->
+        <article class="timeline-row">
+          <div class="timeline-date">2022&ndash;2026</div>
+          <div>
+            <h3 class="timeline-title">
+              <span data-lang="en">Tsinghua 4V4 Humanoid Soccer Simulation League &amp; Course Platform</span>
+              <span data-lang="zh">清华大学人形机器人足球仿真赛事与课程平台</span>
+            </h3>
+            <p class="timeline-desc" data-lang="en">
+              Lead developer of a distributed 4V4 cloud simulation platform integrating ROS, Isaac Sim, Webots, and MuJoCo with code-isolated matches and automated refereeing; led 10+ teaching assistants over 4 consecutive years instructing 200+ students (Tsinghua Top-10 Innovation Competition for 2 consecutive years).
+            </p>
+            <p class="timeline-desc" data-lang="zh">
+              第一完成人搭建集成 ROS、Isaac Sim、Webots 与 MuJoCo 的分布式 4V4 云端仿真对战平台，支持代码隔离对抗与自动裁判；带领 10+ 人助教团队连续 4 年授课覆盖 200+ 名学生，赛事连续两年获评清华大学十大科创赛事。
+            </p>
+            <div class="media-grid-2">
+              <figure class="media-fig">
+                <video controls muted loop playsinline preload="metadata" poster="assets/course/sim_4v4_demo.jpg">
+                  <source src="assets/course/sim_4v4_demo.mp4" type="video/mp4">
+                </video>
+                <figcaption><span data-lang="en"><strong>Humanoid Soccer Simulation Demo</strong> — autonomous walking, ball tracking, and goal scoring in Webots.</span><span data-lang="zh"><strong>人形足球仿真演示</strong> — Webots 平台自主行走、追球与射门闭环。</span></figcaption>
+              </figure>
+              <figure class="media-fig">
+                <img class="fig-img" src="assets/course/sim_match_finals.jpg" alt="Tsinghua humanoid soccer simulation match with onboard robot view" data-cap-en="Tsinghua Humanoid Soccer Simulation Match (with onboard robot camera view)" data-cap-zh="清华大学人形机器人足球仿真对抗赛画面（含机器人第一视角）">
+                <figcaption><span data-lang="en"><strong>Simulated League Match</strong> — red vs. blue autonomous duel with onboard robot camera inset.</span><span data-lang="zh"><strong>仿真联赛对抗画面</strong> — 红蓝双方自主对抗与机器人机载相机第一视角。</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Changyu Yue (岳昌宇) · Tsinghua University</span>
+    <span><a href="mailto:yuecy22@mails.tsinghua.edu.cn">yuecy22@mails.tsinghua.edu.cn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
