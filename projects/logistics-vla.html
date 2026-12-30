@@ -56,10 +56,10 @@
     <div class="container">
       <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
       <p class="abstract-text" data-lang="en">
-        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires four tightly coupled pillars on Unitree G1-D (dual parallel grippers and 3-finger hands): (1) a <strong>0&rarr;1 teleoperation and deterministic data pipeline</strong> (&lt;200 ms PICO VR async Pinocchio IK, 50 Hz logging stability 16%&rarr;84%, 30 Hz multi-cam drop &le;1%, automated frame QC across 1,800+ real episodes); (2) <strong>&pi;0.5 post-training with seamless online HG-DAgger &amp; Real-Time Action Chunking</strong> (zero-jump relative-pose VR takeover &rarr; progressive handoff, &gt;90% smoother chunk boundaries); (3) <strong>2&times; execution speedup</strong> via kinematically constrained trajectory resampling (1.37&times;) and accelerated execution stride, cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel; and (4) an <strong>agentic Real2Sim2Real &amp; privileged data distillation pipeline</strong> featuring automated multi-gate camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim &pi;0.5 closed-loop evaluation (4/4 sequential flips, 0 drops), and calibrated 3-camera OptiX privileged rigid-box flip synthesis for oversized cartons beyond the 66.2 mm gripper jaw opening.
+        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires four tightly coupled pillars on Unitree G1-D (dual parallel grippers and 3-finger hands): (1) a <strong>0&rarr;1 teleoperation and deterministic data pipeline</strong> (&lt;200 ms PICO VR async Pinocchio IK, 50 Hz logging stability 16%&rarr;84%, 30 Hz multi-cam drop &le;1%, automated frame QC across 1,800+ real episodes); (2) <strong>&pi;0.5 post-training with seamless online HG-DAgger &amp; Real-Time Action Chunking</strong> (zero-jump relative-pose VR takeover &rarr; progressive handoff, &gt;90% smoother chunk boundaries); (3) <strong>2&times; execution speedup</strong> via kinematically constrained trajectory resampling (1.37&times;) and accelerated execution stride, cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel; and (4) an <strong>agentic Real2Sim2Real &amp; privileged data distillation pipeline</strong> featuring automated multi-gate camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim closed-loop policy evaluation, and calibrated 3-camera OptiX privileged rigid-box flip synthesis for oversized cartons beyond the 66.2 mm gripper jaw opening.
       </p>
       <p class="abstract-text" data-lang="zh">
-        双臂人形机器人在密集混堆物流分拣中落地，围绕 Unitree G1-D（兼容双夹爪与三指灵巧手）打通四大核心模块：（1）<strong>0&rarr;1 低延迟遥操与高确定性数采管线</strong>（&lt;200 ms PICO VR 旋转约束异步 Pinocchio IK，50 Hz 录制稳定率 16%&rarr;84%，30 Hz 多相机丢帧 &le;1%，自动帧级质控与数据飞轮，累计 1,800+ 条真机数据）；（2）<strong>&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC</strong>（从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环，块间平滑度提升 90%+）；（3）<strong>2&times; 真机加速闭环</strong>（运动学约束重采样 1.37&times; 与 2&times; 步幅执行，混堆翻包活跃周期由 7–10 s 压至约 4–6 s/件）；（4）<strong>Agentic Real2Sim2Real 与特权数据蒸馏</strong>（自动化多门控相机/240 Hz 物理标定实现留出集全关节 RMSE &lt;1&deg;，打通纯真机 &pi;0.5 零样本仿真 4/4 连续翻箱闭环，并构建面向超夹爪开口硬纸箱的 3 视角 OptiX 特权翻箱合成与蒸馏管线）。
+        双臂人形机器人在密集混堆物流分拣中落地，围绕 Unitree G1-D（兼容双夹爪与三指灵巧手）打通四大核心模块：（1）<strong>0&rarr;1 低延迟遥操与高确定性数采管线</strong>（&lt;200 ms PICO VR 旋转约束异步 Pinocchio IK，50 Hz 录制稳定率 16%&rarr;84%，30 Hz 多相机丢帧 &le;1%，自动帧级质控与数据飞轮，累计 1,800+ 条真机数据）；（2）<strong>&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC</strong>（从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环，块间平滑度提升 90%+）；（3）<strong>2&times; 真机加速闭环</strong>（运动学约束重采样 1.37&times; 与 2&times; 步幅执行，混堆翻包活跃周期由 7–10 s 缩短至约 4–6 s/件）；（4）<strong>Agentic Real2Sim2Real 与特权数据蒸馏</strong>（自动化多门控相机与 240 Hz 物理标定实现留出集全关节 RMSE &lt;1&deg;，支持纯真机操作策略零样本仿真闭环评测，并构建面向超夹爪开口硬纸箱的 3 视角 OptiX 特权翻箱合成与蒸馏管线）。
       </p>
     </div>
   </section>
@@ -197,9 +197,9 @@
             <source src="../assets/logistics/real2sim_zeroshot_vla.mp4" type="video/mp4">
           </video>
           <figcaption>
-            <strong><span data-lang="en">Zero-Shot Real-to-Sim &pi;0.5 Closed-Loop Evaluation (1.0&times; Real-Time)</span><span data-lang="zh">纯真机 &pi;0.5 零样本仿真闭环评测（1.0&times; 实时）</span></strong> —
-            <span data-lang="en">A real-robot-only &pi;0.5 policy dropped zero-shot into our 3-camera RTX/OptiX calibrated Isaac Sim workstation completes 4/4 sequential rigid-box flips with zero drops (reproducing real-robot slip modes on wide cartons).</span>
-            <span data-lang="zh">从未见过仿真的纯真机 &pi;0.5 策略零样本放入头+双腕 3 视角 RTX/OptiX 标定 Isaac Sim 工位，1.0&times; 实时完成 4/4 连续顺序翻箱且零掉地（并复现真机宽纸箱推滑边界）。</span>
+            <strong><span data-lang="en">Zero-Shot Real-to-Sim Closed-Loop Policy Evaluation (1.0&times; Real-Time)</span><span data-lang="zh">纯真机操作策略零样本仿真闭环评测（1.0&times; 实时）</span></strong> —
+            <span data-lang="en">A real-robot-only manipulation policy dropped zero-shot into our 3-camera RTX/OptiX calibrated Isaac Sim workstation performs continuous sequential rigid-box flipping at true 1.0&times; real-time.</span>
+            <span data-lang="zh">从未见过仿真的纯真机操作策略零样本放入头+双腕 3 视角 RTX/OptiX 标定 Isaac Sim 工位，1.0&times; 实时完成连续顺序翻箱闭环评测。</span>
           </figcaption>
         </figure>
 
@@ -294,15 +294,15 @@
             <tr>
               <td>Calibrated Real2Sim Twin</td>
               <td><span data-lang="en">Checkerboard intrinsics/extrinsics + 240 Hz gravity/PD/RNEA compensation + contact friction SysID</span><span data-lang="zh">棋盘格内外参标定 + 240 Hz 真实重力/原厂 PD/在线重力补偿 + 接触摩擦辨识</span></td>
-              <td class="num">&lt;1&deg; RMSE / 4/4 zero-shot sim</td>
+              <td class="num">&lt;1&deg; RMSE / zero-shot sim eval</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="note-box">
-        <span data-lang="en"><strong>Scope Note:</strong> The ~4–6 s/parcel throughput measures active parcel-flipping cycles on the calibrated workstation (excluding upstream conveyor replenishment wait time). For Real2Sim, physics/camera calibration (&lt;1&deg; held-out joint RMSE) and zero-shot real-to-sim &pi;0.5 closed-loop validation (83%–100% contact alignment across real checkpoints, with a verified 4/4 sequential rollout and zero drops) are completed; RL-teacher synthetic trajectory generation and sim-real mixed fine-tuning back onto real hardware are active next-stage work.</span>
-        <span data-lang="zh"><strong>统计边界说明：</strong>约 4–6 s/件严格对应标定工位上翻包作业的活跃周期（不含上游供包等待时间）。Real2Sim 部分已完成相机内外参标定、240 Hz 动力学标定（留出全关节 RMSE &lt;1&deg;）与纯真机 &pi;0.5 零样本仿真闭环验证（多权重实现 83%–100% 视觉—运动接触对准，并完成单次 4/4 连续顺序零掉地闭环）；基于特权 RL Teacher 批量合成硬纸箱数据并混训回迁真机为正在推进的下一阶段工作。</span>
+        <span data-lang="en"><strong>Scope Note:</strong> The ~4–6 s/parcel throughput measures active parcel-flipping cycles on the calibrated workstation (excluding upstream conveyor replenishment wait time). For Real2Sim, camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim closed-loop policy evaluation, and calibrated 3-camera OptiX privileged rigid-box flip synthesis are validated; large-scale RL-teacher synthetic data generation and sim-real mixed fine-tuning back onto real hardware are active next-stage work.</span>
+        <span data-lang="zh"><strong>统计边界说明：</strong>约 4–6 s/件严格对应标定工位上翻包作业的活跃周期（不含上游供包等待时间）。Real2Sim 部分已完成相机内外参标定、240 Hz 动力学标定（留出全关节 RMSE &lt;1&deg;）、纯真机操作策略零样本仿真闭环评测以及 3 视角 OptiX 特权硬纸箱翻箱轨迹合成；大规模 RL Teacher 合成数据与混训回迁真机为正在推进的下一阶段工作。</span>
       </div>
     </div>
   </section>
