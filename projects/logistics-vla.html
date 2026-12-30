@@ -33,19 +33,19 @@
   <section class="proj-hero">
     <div class="container">
       <h1 class="proj-title">
-        <span data-lang="en">Bimanual Humanoid Logistics Manipulation &amp; 2&times; Execution Speedup</span>
-        <span data-lang="zh">双臂人形物流分拣 0&rarr;1 与 2&times; 加速真机闭环</span>
+        <span data-lang="en">Bimanual Humanoid Logistics Manipulation: 0&rarr;1 Pipeline, 2&times; Speedup &amp; Agentic Real2Sim2Real</span>
+        <span data-lang="zh">双臂人形物流分拣全链路：0&rarr;1 数采、2&times; 加速与 Agentic Real2Sim2Real</span>
       </h1>
       <p class="proj-subtitle">
-        <span data-lang="en">Deterministic VR teleoperation, automated data curation, full &pi;0.5 fine-tuning with real-time action chunking, online HG-DAgger, and Isaac Sim + 3DGS synthesis on Unitree G1-D</span>
-        <span data-lang="zh">高实时 VR 异步遥操、自动化数据质控、&pi;0.5 全量微调与实时动作块平滑、在线 HG-DAgger 纠错与 3DGS 数字孪生</span>
+        <span data-lang="en">0&rarr;1 VR teleoperation &amp; deterministic data flywheel, full &pi;0.5 post-training with seamless online HG-DAgger &amp; RTC, 2&times; accelerated execution, and calibrated Real2Sim / privileged data distillation on Unitree G1-D</span>
+        <span data-lang="zh">从 0 到 1 低延迟 VR 遥操与数采飞轮、&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC、2&times; 真机加速闭环，以及 Agentic Real2Sim2Real 与特权数据蒸馏</span>
       </p>
       <p class="proj-authors">Changyu Yue (岳昌宇) · Unitree Robotics / Tsinghua University</p>
       <div class="pill-bar">
         <a class="pill-btn" href="#comparison"><span data-lang="en">1&times; vs. 2&times; Speedup</span><span data-lang="zh">1&times; vs. 2&times; 对比</span></a>
         <a class="pill-btn outline" href="#rollouts"><span data-lang="en">Continuous Sorting</span><span data-lang="zh">连续分拣视频</span></a>
-        <a class="pill-btn outline" href="#teleop"><span data-lang="en">VR Teleop &amp; RTC</span><span data-lang="zh">VR 遥操与 RTC</span></a>
-        <a class="pill-btn outline" href="#real2sim"><span data-lang="en">HG-DAgger &amp; Real2Sim</span><span data-lang="zh">HG-DAgger 与孪生</span></a>
+        <a class="pill-btn outline" href="#teleop"><span data-lang="en">0&rarr;1 Teleop &amp; HG-DAgger</span><span data-lang="zh">遥操、DAgger 与 RTC</span></a>
+        <a class="pill-btn outline" href="#real2sim"><span data-lang="en">Agentic Real2Sim2Real</span><span data-lang="zh">Real2Sim 与特权蒸馏</span></a>
         <a class="pill-btn outline" href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">返回主页</span></a>
       </div>
     </div>
@@ -56,10 +56,10 @@
     <div class="container">
       <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
       <p class="abstract-text" data-lang="en">
-        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires tight coordination across teleoperation latency, recording determinism, dataset curation, and smooth real-time policy execution. On Unitree G1-D (supporting both parallel grippers and 3-finger dexterous hands), I built the full stack from scratch: low-latency (&lt;200 ms) VR asynchronous inverse-kinematics teleoperation lifting 50 Hz loop stability from 16% to 84% (30 Hz camera frame drops &le;1%), automated frame quality control, kinematically constrained trajectory speedup (1.37&times;), and relative-takeover HG-DAgger. Across 1,800+ real episodes, full fine-tuning of &pi;0.5 paired with real-time action chunking (&gt;90% smoother boundaries) and 2&times; accelerated stride execution cut active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel.
+        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires four tightly coupled pillars on Unitree G1-D (dual parallel grippers and 3-finger hands): (1) a <strong>0&rarr;1 teleoperation and deterministic data pipeline</strong> (&lt;200 ms PICO VR async Pinocchio IK, 50 Hz logging stability 16%&rarr;84%, 30 Hz multi-cam drop &le;1%, automated frame QC across 1,800+ real episodes); (2) <strong>&pi;0.5 post-training with seamless online HG-DAgger &amp; Real-Time Action Chunking</strong> (zero-jump relative-pose VR takeover &rarr; progressive handoff, &gt;90% smoother chunk boundaries); (3) <strong>2&times; execution speedup</strong> via kinematically constrained trajectory resampling (1.37&times;) and accelerated execution stride, cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel; and (4) an <strong>agentic Real2Sim2Real &amp; privileged data distillation pipeline</strong> featuring automated multi-gate camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim &pi;0.5 closed-loop evaluation (4/4 sequential flips, 0 drops), and calibrated 3-camera OptiX privileged rigid-box flip synthesis for oversized cartons beyond the 66.2 mm gripper jaw opening.
       </p>
       <p class="abstract-text" data-lang="zh">
-        双臂人形机器人在密集混堆物流分拣中落地，需要打通遥操延迟、数采确定性、数据治理与实时动作平滑执行的全链路。在 Unitree G1-D（兼容双夹爪与三指灵巧手）上，我从 0 搭建低延迟（&lt;200 ms）VR 异步逆运动学遥操与数采管线，将 50 Hz 采样稳定率由 16% 提升至 84%（30 Hz 丢帧 &le;1%）；构建自动化帧级质控、运动学约束提速（1.37&times;）与相对接管 HG-DAgger 纠错闭环。累计 1,800+ 条真机数据完成 &pi;0.5 全量微调与实时动作块平滑衔接（平滑度提升 90%+），2&times; 加速闭环将混堆翻包活跃周期由 7–10 s 缩至约 4–6 s/件。
+        双臂人形机器人在密集混堆物流分拣中落地，围绕 Unitree G1-D（兼容双夹爪与三指灵巧手）打通四大核心模块：（1）<strong>0&rarr;1 低延迟遥操与高确定性数采管线</strong>（&lt;200 ms PICO VR 旋转约束异步 Pinocchio IK，50 Hz 录制稳定率 16%&rarr;84%，30 Hz 多相机丢帧 &le;1%，自动帧级质控与数据飞轮，累计 1,800+ 条真机数据）；（2）<strong>&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC</strong>（从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环，块间平滑度提升 90%+）；（3）<strong>2&times; 真机加速闭环</strong>（运动学约束重采样 1.37&times; 与 2&times; 步幅执行，混堆翻包活跃周期由 7–10 s 压至约 4–6 s/件）；（4）<strong>Agentic Real2Sim2Real 与特权数据蒸馏</strong>（自动化多门控相机/240 Hz 物理标定实现留出集全关节 RMSE &lt;1&deg;，打通纯真机 &pi;0.5 零样本仿真 4/4 连续翻箱闭环，并构建面向超夹爪开口硬纸箱的 3 视角 OptiX 特权翻箱合成与蒸馏管线）。
       </p>
     </div>
   </section>
@@ -147,18 +147,29 @@
     </div>
   </section>
 
-  <!-- LOW-LATENCY VR TELEOPERATION & RTC -->
+  <!-- 0->1 VR TELEOPERATION, SEAMLESS HG-DAGGER & RTC -->
   <section class="section" id="teleop">
     <div class="container">
-      <h2 class="section-title"><span data-lang="en">Low-Latency VR Teleoperation &amp; Real-Time Action Chunking</span><span data-lang="zh">低延迟 VR 遥操与实时动作块真机部署</span></h2>
+      <h2 class="section-title"><span data-lang="en">0&rarr;1 VR Teleoperation, Seamless Online HG-DAgger &amp; &pi;0.5 RTC</span><span data-lang="zh">0&rarr;1 低延迟 VR 遥操、丝滑在线 HG-DAgger 与 &pi;0.5 RTC 闭环</span></h2>
+
+      <figure class="media-fig" style="margin-bottom:22px;">
+        <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/teleop_vr_demo.jpg">
+          <source src="../assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <span data-lang="en"><strong>0&rarr;1 Low-Latency PICO VR Bimanual Teleoperation (&lt;200 ms)</strong> — Built from scratch with rotation-constrained asynchronous Pinocchio IK, deterministic 50 Hz logging (stability 16%&rarr;84%), and 30 Hz multi-camera synchronization (drop &le;1%) across 1,800+ real episodes.</span>
+          <span data-lang="zh"><strong>0&rarr;1 低延迟 PICO VR 双臂遥操与高确定性数采（&lt;200 ms）</strong> — 从 0 搭建旋转约束异步 Pinocchio IK、50 Hz 确定性录制（稳定率 16%&rarr;84%）与 30 Hz 多相机同步（丢帧 &le;1%），支撑 1,800+ 条真机轨迹飞轮。</span>
+        </figcaption>
+      </figure>
+
       <div class="media-grid-2">
         <figure class="media-fig">
-          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/teleop_vr_demo.jpg">
-            <source src="../assets/teleop/teleop_vr_demo.mp4" type="video/mp4">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/hg_dagger_demo.jpg">
+            <source src="../assets/teleop/hg_dagger_demo.mp4" type="video/mp4">
           </video>
           <figcaption>
-            <span data-lang="en"><strong>Low-Latency PICO VR Bimanual Teleoperation (&lt;200 ms)</strong> — Asynchronous rotation-constrained Pinocchio IK executing a full pick-and-place cycle on Unitree G1-D: grasping a steamed bun from the cabinet with red tongs and placing it cleanly onto the plate.</span>
-            <span data-lang="zh"><strong>低延迟 PICO VR 双臂遥操（&lt;200 ms）</strong> — 基于旋转约束异步 Pinocchio IK，在 Unitree G1-D 上完成完整双臂抓放流程：持夹自保温柜夹取包点并稳妥放入盘中。</span>
+            <span data-lang="en"><strong>From-Scratch Seamless Online HG-DAgger Takeover &amp; Recovery</strong> — Complete real-robot cycle: autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; progressive handoff &rarr; autonomous post-handoff box flip and reset.</span>
+            <span data-lang="zh"><strong>从 0 搭建丝滑在线 HG-DAgger 纠错闭环</strong> — 完整真机闭环演示：自主卡滞 &rarr; 零跳变相对位姿 VR 接管纠错 &rarr; 渐进交还 &rarr; 交还后自主完成翻箱与复位。</span>
           </figcaption>
         </figure>
 
@@ -167,18 +178,18 @@
             <source src="../assets/teleop/rtc_deploy_demo.mp4" type="video/mp4">
           </video>
           <figcaption>
-            <span data-lang="en"><strong>&pi;0.5 + Real-Time Action Chunking (RTC) Rollout</strong> — Autonomous bimanual pick-and-place on the real Unitree G1-D workstation with &gt;90% smoother chunk transitions.</span>
-            <span data-lang="zh"><strong>&pi;0.5 + 实时动作块（RTC）自主闭环</strong> — 真实 Unitree G1-D 工位自主抓取与放置，块间动作衔接平滑度提升 90%+。</span>
+            <span data-lang="en"><strong>&pi;0.5 + Real-Time Action Chunking (RTC) Rollout</strong> — Full &pi;0.5 fine-tuning deployed with online chunk blending on Unitree G1-D for &gt;90% smoother chunk transitions.</span>
+            <span data-lang="zh"><strong>&pi;0.5 全量微调 + 实时动作块（RTC）自主闭环</strong> — 真机 Unitree G1-D 连续自主执行，动作块边界平滑度提升 90%+。</span>
           </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ONLINE HG-DAGGER & CALIBRATED REAL2SIM -->
+  <!-- AGENTIC REAL2SIM2REAL & PRIVILEGED DATA DISTILLATION -->
   <section class="section" id="real2sim">
     <div class="container">
-      <h2 class="section-title"><span data-lang="en">Calibrated Real2Sim Digital Twin &amp; Online HG-DAgger</span><span data-lang="zh">高保真 Real2Sim 标定仿真与在线 HG-DAgger 纠错</span></h2>
+      <h2 class="section-title"><span data-lang="en">Agentic Real2Sim2Real &amp; Privileged Data Distillation</span><span data-lang="zh">Agentic Real2Sim2Real 闭环校准与特权数据蒸馏</span></h2>
 
       <div class="media-grid-2">
         <figure class="media-fig">
@@ -204,13 +215,13 @@
         </figure>
 
         <figure class="media-fig">
-          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/hg_dagger_demo.jpg">
-            <source src="../assets/teleop/hg_dagger_demo.mp4" type="video/mp4">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/logistics/real2sim_privileged_flip.jpg">
+            <source src="../assets/logistics/real2sim_privileged_flip.mp4" type="video/mp4">
           </video>
           <figcaption>
-            <strong><span data-lang="en">Online HG-DAgger Intervention &amp; Autonomous Recovery</span><span data-lang="zh">在线 HG-DAgger 人工接管与自主恢复闭环</span></strong> —
-            <span data-lang="en">Complete real-robot sequence: autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; progressive handoff &rarr; autonomous post-handoff box flip and reset.</span>
-            <span data-lang="zh">完整真机闭环演示：自主卡滞 &rarr; 零跳变相对位姿 VR 接管纠错 &rarr; 渐进交还 &rarr; 交还后机器人自主完成翻箱与复位。</span>
+            <strong><span data-lang="en">Privileged-State Rigid-Box Flip Synthesis &middot; 3-Cam OptiX (1.0&times; Real-Time)</span><span data-lang="zh">特权状态硬纸箱翻箱合成 &middot; 3 视角 OptiX 渲染（1.0&times; 实时）</span></strong> —
+            <span data-lang="en">Calibrated dual-arm external clamping &amp; 180&deg; flip trajectory on an oversized rigid carton (&gt;66.2 mm jaw opening), generating noise-free 3-camera RGB-action pairs for privileged teacher &rarr; visual VLA distillation.</span>
+            <span data-lang="zh">面向超夹爪 66.2 mm 净开口硬纸箱的标定双臂外夹 180&deg; 翻箱合成轨迹，产出无噪点 3 视角 OptiX 视觉—动作对，支撑特权教师策略向视觉 VLA 蒸馏。</span>
           </figcaption>
         </figure>
 
