@@ -114,20 +114,20 @@
               </a>
             </h3>
             <div class="research-meta">
-              <span data-lang="en">Unitree Robotics · Unitree G1-D · Dual Grippers &amp; 3-Finger Hands · 1,800+ Real Episodes</span>
-              <span data-lang="zh">宇树科技 · Unitree G1-D · 双夹爪与三指灵巧手 · 1,800+ 条真机数据</span>
+              <span data-lang="en">Unitree Robotics · Unitree G1-D · Dual Grippers &amp; 3-Finger Hands · 20 h Real-Robot Data</span>
+              <span data-lang="zh">宇树科技 · Unitree G1-D · 双夹爪与三指灵巧手 · 20 h 真机数据</span>
             </div>
             <ul class="pillar-list" data-lang="en">
-              <li><span class="pillar-num">01</span><span><strong>0&rarr;1 Teleop &amp; Data Pipeline:</strong> Low-latency (&lt;200 ms) PICO VR async Pinocchio IK, deterministic 50 Hz logging (stability 16%&rarr;84%, 30 Hz cam drop &le;1%), automated frame QC &amp; data flywheel across 1,800+ real episodes.</span></li>
-              <li><span class="pillar-num">02</span><span><strong>&pi;0.5 Post-Training &amp; Seamless Online HG-DAgger:</strong> Full &pi;0.5 fine-tuning with Real-Time Action Chunking (&gt;90% smoother boundaries), plus from-scratch zero-jump relative-pose VR takeover &amp; progressive handoff.</span></li>
-              <li><span class="pillar-num">03</span><span><strong>2&times; Real-Robot Speedup:</strong> Kinematically constrained speedup (1.37&times;) &amp; 2&times; execution stride accelerating active mixed-parcel flipping cycle to ~4–6 s/parcel (70 s 1&times; vs. 58 s 2&times; unedited).</span></li>
-              <li><span class="pillar-num">04</span><span><strong>Agentic Real2Sim2Real Loop:</strong> Automated multi-gate camera &amp; 240 Hz physics calibration (&lt;1&deg; held-out RMSE) enabling zero-shot real-to-sim closed-loop policy evaluation and 3-cam OptiX privileged rigid-box flip synthesis for teacher-to-student distillation.</span></li>
+              <li><span class="pillar-num">01</span><span><strong>0&rarr;1 Teleop &amp; Data Pipeline:</strong> Low-latency (&lt;200 ms) PICO VR async Pinocchio IK, low-latency 50 Hz logging (stability 16%&rarr;84%, 30 Hz cam drop &le;1%), automated frame QC &amp; data flywheel across 20 h of real-robot data.</span></li>
+              <li><span class="pillar-num">02</span><span><strong>UnifoLM-VLA-0 Post-Training &amp; Seamless Online HG-DAgger:</strong> Full UnifoLM-VLA-0 fine-tuning with training- &amp; inference-time RTC (&gt;90% smoother boundaries), plus from-scratch zero-jump relative-pose VR takeover &amp; progressive handoff.</span></li>
+              <li><span class="pillar-num">03</span><span><strong>2&times; Real-Robot Speedup:</strong> Kinematically constrained speedup (1.37&times;) &amp; 2&times; execution stride speeding parcel-flipping cycle to 4–6 s/parcel (70 s 1&times; vs. 58 s 2&times; unedited).</span></li>
+              <li><span class="pillar-num">04</span><span><strong>Agentic Real2Sim2Real Loop:</strong> Dual-loop workflow (high-fidelity scene reconstruction &rarr; privileged data synthesis &rarr; student distillation &rarr; real-feedback refinement), combining layered camera/240 Hz dynamics/contact-friction calibration (&lt;1&deg; held-out RMSE), Digital Cousins randomization, zero-shot real-to-sim eval, and privileged + sim-DAgger multi-view synthesis.</span></li>
             </ul>
             <ul class="pillar-list" data-lang="zh">
-              <li><span class="pillar-num">01</span><span><strong>0&rarr;1 遥操与数采管线：</strong>从 0 搭建低延迟（&lt;200 ms）PICO VR 旋转约束异步 IK 与高确定性 50 Hz 异步数采（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）、自动帧级质控与数据飞轮，累计 1,800+ 条真机轨迹。</span></li>
-              <li><span class="pillar-num">02</span><span><strong>&pi;0.5 后训练与丝滑在线 HG-DAgger：</strong>落地 &pi;0.5 全量微调与实时动作块平滑衔接（RTC，块间平滑度提升 90% 以上），并从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环。</span></li>
-              <li><span class="pillar-num">03</span><span><strong>2&times; 真机加速闭环：</strong>结合运动学约束提速（1.37&times;）与 2&times; 步幅执行，将混堆包裹翻面活跃周期提速至 4–6 s/件（70 秒 1&times; 8 连翻 vs. 58 秒 2&times; 10 连翻一镜到底）。</span></li>
-              <li><span class="pillar-num">04</span><span><strong>Agentic Real2Sim2Real Loop：</strong>构建自动化多门控相机与 240 Hz 物理标定工作流（留出全关节 RMSE &lt;1&deg;），实现纯真机操作策略零样本仿真闭环评测，并面向超夹爪开口硬纸箱构建 3 视角 OptiX 特权翻箱合成与数据蒸馏管线。</span></li>
+              <li><span class="pillar-num">01</span><span><strong>0&rarr;1 遥操与数采管线：</strong>从 0 搭建低延迟（&lt;200 ms）PICO VR 旋转约束异步 IK 与低延迟 50 Hz 数采（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）、自动帧级质控与数据飞轮，累计 20 h 真机数据。</span></li>
+              <li><span class="pillar-num">02</span><span><strong>UnifoLM-VLA-0 后训练与丝滑在线 HG-DAgger：</strong>完成 UnifoLM-VLA-0 全量后训练与训练/部署侧 RTC（平滑度提升 90% 以上），并从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环。</span></li>
+              <li><span class="pillar-num">03</span><span><strong>2&times; 真机加速闭环：</strong>结合运动学约束提速（1.37&times;）与 2&times; 步幅执行，将混堆包裹翻包周期提速至 4–6 s/件（70 秒 1&times; 8 连翻 vs. 58 秒 2&times; 10 连翻一镜到底）。</span></li>
+              <li><span class="pillar-num">04</span><span><strong>Agentic Real2Sim2Real Loop：</strong>构建“高置信度场景—特权数据合成—策略蒸馏—真机反馈迭代”双环工作流，分层完成相机内外参、240 Hz 动力学与接触摩擦标定（留出全关节 RMSE &lt;1&deg;）及 Digital Cousins 资产随机化，验证真机策略零样本仿真闭环，并结合特权状态与仿真 DAgger 合成多视角数据。</span></li>
             </ul>
             <div class="inline-links">
               <a href="projects/logistics-vla.html"><span data-lang="en">Project Page (All Videos &amp; Metrics)</span><span data-lang="zh">项目详情页（完整视频与指标）</span></a>
@@ -188,10 +188,10 @@
               <span data-lang="zh">宇树科技 · Unitree G1-D · 36 组跨底层真机测试</span>
             </div>
             <p class="research-desc" data-lang="en">
-              Decouples high-level target joint-state prediction from a lightweight per-joint inverse dynamics model recalibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs, this cuts 2&times;/2.5&times; joint error by 72%–90% with zero phase lag (high-lag 3D error 32.0&rarr;7.2 mm), while a real-time causal forward torque shield (&lt;1 ms) reduces 2&times; contact wrist overload from 11.5% to 0.04%.
+              Decouples high-level target joint-state prediction from a lightweight per-joint inverse dynamics model recalibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs, this cuts 2&times;/2.5&times; joint error by 72%–90% with zero phase lag (high-lag 3D error 32.0&rarr;7.2 mm), while a &lt;1 ms online torque-prediction safety limiter reduces 2&times; contact wrist overload from 11.5% to 0.04%.
             </p>
             <p class="research-desc" data-lang="zh">
-              将高层目标关节状态预测与底层轻量分关节逆动力学模型（IDM）解耦，切换底层仅需约 90 s 任务无关自由运动即可完成重标定。在 36 组跨底层真机测试中将 2&times;/2.5&times; 关节误差降低 72%–90% 并实现零相位滞后（大滞后 3D 误差 32.0&rarr;7.2 mm），结合因果正向力矩护盾（&lt;1 ms）将 2&times; 接触腕部过载率由 11.5% 降至 0.04%。
+              将高层目标关节状态预测与底层轻量分关节逆动力学模型（IDM）解耦，切换底层仅需约 90 s 任务无关自由运动即可完成重标定。在 36 组跨底层真机测试中将 2&times;/2.5&times; 关节误差降低 72%–90% 并实现零相位滞后（大滞后 3D 误差 32.0&rarr;7.2 mm），结合毫秒级在线力矩预测与安全限幅机制，将 2&times; 接触腕部过载率由 11.5% 降至 0.04%。
             </p>
             <div class="inline-links">
               <a href="projects/state-vla-idm.html"><span data-lang="en">Project Page (14 Real-Robot Plots)</span><span data-lang="zh">项目详情页（含 14 张实机曲线）</span></a>
@@ -220,10 +220,10 @@
               <span data-lang="zh">宇树科技 · 冻结视觉编码器 · 真机 G1-D 与 ManiSkill3</span>
             </div>
             <p class="research-desc" data-lang="en">
-              Rigid pixel-paired Sim2Real alignment breaks quickly under realistic camera mounting drift. UniEncoder performs non-pixel-bound soft latent alignment on frozen vision encoders with zero real-side changes. It stays stable up to &plusmn;42 px camera drift, converges from a 40 s passive scan, and achieves 2.5–3.3&times; higher closed-loop success in ManiSkill3.
+              Rigid pixel-paired Sim2Real alignment breaks quickly under realistic camera mounting drift. UniEncoder performs non-pixel-bound soft latent alignment on frozen vision encoders with zero real-side changes—narrowing Sim2Real visual domain gap under large mounting drift (without pixel recalibration), converging from a 40 s passive scan, and achieving 2.5–3.3&times; higher closed-loop success in ManiSkill3.
             </p>
             <p class="research-desc" data-lang="zh">
-              传统像素级 Sim2Real 视觉对齐在真实相机安装偏移下极易失效。UniEncoder 在冻结视觉编码器上进行非像素绑定的软潜空间对齐，真机端零改动即可部署。在 &plusmn;42 px 偏移下保持稳定，仅需 40 s 静态扫描即可收敛，并在 ManiSkill3 中实现 2.5–3.3&times; 闭环成功率。
+              传统像素级 Sim2Real 视觉对齐在真实相机安装偏移下极易失效。UniEncoder 在冻结视觉编码器上进行非像素绑定的软潜空间对齐，在相机安装偏移且真机端零改动条件下稳定缩小 Sim2Real 视觉域差，仅需 40 s 静态扫描即可收敛，并在 ManiSkill3 中实现 2.5–3.3&times; 闭环成功率。
             </p>
             <div class="inline-links">
               <a href="projects/uniencoder.html"><span data-lang="en">Project Page (Real G1-D Comparison Videos)</span><span data-lang="zh">项目详情页（含真机 G1-D 对比视频）</span></a>
@@ -310,10 +310,10 @@
             </div>
           </div>
           <p class="demo-desc" data-lang="en">
-            Built from scratch on Unitree G1-D: &lt;200 ms rotation-constrained async Pinocchio IK, deterministic 50 Hz logging (stability 16%&rarr;84%, 30 Hz drop &le;1%), and automated QC across 1,800+ real episodes.
+            Built from scratch on Unitree G1-D: &lt;200 ms rotation-constrained async Pinocchio IK, low-latency 50 Hz logging (stability 16%&rarr;84%, 30 Hz drop &le;1%), and automated QC across 20 h of real-robot data.
           </p>
           <p class="demo-desc" data-lang="zh">
-            在 Unitree G1-D 从 0 搭建：&lt;200 ms 旋转约束异步 Pinocchio IK、50 Hz 高确定性录制（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）与自动帧级质控，驱动 1,800+ 条真机数据飞轮。
+            在 Unitree G1-D 从 0 搭建：&lt;200 ms 旋转约束异步 Pinocchio IK、低延迟 50 Hz 录制（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）与自动帧级质控，累计 20 h 真机数据。
           </p>
         </article>
 
@@ -333,20 +333,20 @@
             <h3 class="demo-title">
               <span class="pillar-badge">02</span>
               <span>
-                <span data-lang="en">&pi;0.5 Post-Training, Seamless Online HG-DAgger &amp; RTC</span>
-                <span data-lang="zh">&pi;0.5 后训练、丝滑在线 HG-DAgger 与 RTC 闭环</span>
+                <span data-lang="en">UnifoLM-VLA-0 Post-Training, Seamless Online HG-DAgger &amp; RTC</span>
+                <span data-lang="zh">UnifoLM-VLA-0 后训练、丝滑在线 HG-DAgger 与 RTC 闭环</span>
               </span>
             </h3>
             <div class="mini-tabs" role="tablist">
               <button type="button" class="tab-btn active" data-tab-btn="demo-dagger" aria-selected="true"><span data-lang="en">&#9654; Online HG-DAgger</span><span data-lang="zh">&#9654; 丝滑在线接管</span></button>
-              <button type="button" class="tab-btn" data-tab-btn="demo-rtc" aria-selected="false"><span data-lang="en">&#9654; &pi;0.5 + RTC Rollout</span><span data-lang="zh">&#9654; &pi;0.5 + RTC 部署</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-rtc" aria-selected="false"><span data-lang="en">&#9654; RTC Rollout</span><span data-lang="zh">&#9654; RTC 闭环部署</span></button>
             </div>
           </div>
           <p class="demo-desc" data-lang="en">
-            From-scratch online HG-DAgger—autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; progressive handoff &rarr; autonomous flip—paired with full &pi;0.5 fine-tuning and RTC (&gt;90% smoother chunk transitions).
+            From-scratch online HG-DAgger—autonomous stall &rarr; zero-jump relative-pose VR takeover &rarr; progressive handoff &rarr; autonomous flip—paired with full UnifoLM-VLA-0 fine-tuning and training/inference RTC (&gt;90% smoother chunk transitions).
           </p>
           <p class="demo-desc" data-lang="zh">
-            从 0 搭建丝滑在线 HG-DAgger 纠错闭环（自主卡滞 &rarr; 零跳变相对位姿 VR 接管 &rarr; 渐进交还 &rarr; 交还后自主翻包），结合 &pi;0.5 全量微调与 RTC 实时动作块（平滑度提升 90% 以上）。
+            从 0 搭建丝滑在线 HG-DAgger 纠错闭环（自主卡滞 &rarr; 零跳变相对位姿 VR 接管 &rarr; 渐进交还 &rarr; 交还后自主翻包），结合 UnifoLM-VLA-0 全量后训练与训练/部署侧 RTC（平滑度提升 90% 以上）。
           </p>
         </article>
 
