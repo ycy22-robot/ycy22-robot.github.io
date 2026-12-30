@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup — Changyu Yue</title>
+  <title>Policy–Control Decoupling (Target-State + IDM) &amp; Contact-Safe Speedup — Changyu Yue</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
 </head>
-<body data-title-en="Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup — Changyu Yue" data-title-zh="跨底层策略—控制解耦（State-VLA + IDM）与接触安全加速 — 岳昌宇">
+<body data-title-en="Policy–Control Decoupling (Target-State + IDM) &amp; Contact-Safe Speedup — Changyu Yue" data-title-zh="跨底层策略—控制解耦（目标状态预测 + IDM）与接触安全加速 — 岳昌宇">
 
 <header class="site-header">
   <div class="container header-inner">
@@ -31,8 +31,8 @@
   <section class="proj-hero">
     <div class="container">
       <h1 class="proj-title">
-        <span data-lang="en">Policy–Control Decoupling (State-VLA + IDM) &amp; Contact-Safe Speedup</span>
-        <span data-lang="zh">跨底层策略—控制解耦（State-VLA + IDM）与接触安全加速</span>
+        <span data-lang="en">Policy–Control Decoupling (Target-State + IDM) &amp; Contact-Safe Speedup</span>
+        <span data-lang="zh">跨底层策略—控制解耦（目标状态预测 + IDM）与接触安全加速</span>
       </h1>
       <p class="proj-subtitle">
         <span data-lang="en">Controller-agnostic target state prediction, ~90 s per-joint inverse dynamics calibration, and causal forward torque safety limiting on Unitree G1-D</span>
@@ -53,10 +53,10 @@
     <div class="container">
       <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
       <p class="abstract-text" data-lang="en">
-        Command-space VLA policies implicitly bake low-level command filtering, actuator lag, and PD gains into their weights—causing tracking error to spike when executed faster or transferred to a different low-level controller. We decouple high-level target joint-state prediction from a lightweight per-joint inverse dynamics model (45 parameters/joint, 94 KB, &lt;1 ms) calibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs on Unitree G1-D, this cuts 2&times;/2.5&times; joint tracking error by 72%–90% and reduces high-lag dynamic 3D error from 32.0 to 7.2 mm with zero phase lag. Furthermore, during pushing and flipping contacts where free-space inverse models break down, we add a causal forward torque safety shield (0.25 ms CPU) that cuts 2&times; wrist overload (&gt;5 Nm) from 11.5% to 0.04%.
+        Command-space manipulation policies implicitly bake low-level command filtering, actuator lag, and PD gains into their weights—causing tracking error to spike when executed faster or transferred to a different low-level controller. We decouple high-level target joint-state prediction from a lightweight per-joint inverse dynamics model (45 parameters/joint, 94 KB, &lt;1 ms) calibrated in ~90 s of task-agnostic motion. Across 36 cross-controller real-robot runs on Unitree G1-D, this cuts 2&times;/2.5&times; joint tracking error by 72%–90% and reduces high-lag dynamic 3D error from 32.0 to 7.2 mm with zero phase lag. Furthermore, during pushing and flipping contacts where free-space inverse models break down, we add a causal forward torque safety shield (0.25 ms CPU) that cuts 2&times; wrist overload (&gt;5 Nm) from 11.5% to 0.04%.
       </p>
       <p class="abstract-text" data-lang="zh">
-        传统命令空间 VLA 会将底层滤波滞后与 PD 刚度隐式耦合进策略权重，导致加速执行或切换底层控制器时跟踪误差倍增。本工作将高层“目标关节状态预测”与底层“轻量分关节逆动力学模型”（45 参数/关节、94 KB、&lt;1 ms）解耦，切换底层时仅需约 90 s 任务无关自由运动即可完成重标定。在 Unitree G1-D 上完成的 36 组跨底层真机测试中，2&times;/2.5&times; 加速下关节跟踪误差降低 72%–90%，大滞后底层动态 3D 误差由 32.0 降至 7.2 mm（零相位滞后）。针对推、翻包裹等接触碰撞瞬间逆模型易引发力矩冲击的问题，增加因果正向力矩安全护盾（0.25 ms CPU），在 2&times; 加速下将腕部过载率（&gt;5 Nm）由 11.5% 压至 0.04%。
+        传统命令空间策略会将底层滤波滞后与 PD 刚度隐式耦合进策略权重，导致加速执行或切换底层控制器时跟踪误差倍增。本工作将高层“目标关节状态预测”与底层“轻量分关节逆动力学模型”（45 参数/关节、94 KB、&lt;1 ms）解耦，切换底层时仅需约 90 s 任务无关自由运动即可完成重标定。在 Unitree G1-D 上完成的 36 组跨底层真机测试中，2&times;/2.5&times; 加速下关节跟踪误差降低 72%–90%，大滞后底层动态 3D 误差由 32.0 降至 7.2 mm（零相位滞后）。针对推、翻包裹等接触碰撞瞬间逆模型易引发力矩冲击的问题，增加因果正向力矩安全护盾（0.25 ms CPU），在 2&times; 加速下将腕部过载率（&gt;5 Nm）由 11.5% 降至 0.04%。
       </p>
     </div>
   </section>
@@ -73,8 +73,8 @@
           <source src="../assets/state_idm/idm_circle_fig8_demo.mp4" type="video/mp4">
         </video>
         <figcaption>
-          <span data-lang="en"><strong>Real-Data 3D Tracking Animation (50 Hz Unitree G1-D Pinocchio FK Logs, 0.0000 mm Target Alignment):</strong> Direct playback comparing reused commands on the high-lag controller (140 ms lag, 32.0 / 25.0 mm 3D RMS on circle / figure-8) against recalibrated State-VLA + IDM (0 ms lag, 7.2 / 5.7 mm 3D RMS).</span>
-          <span data-lang="zh"><strong>实机数据三维跟踪动画（50 Hz Unitree G1-D Pinocchio FK 日志直接渲染，0.0000 mm 目标对齐）：</strong>直观对比大滞后底层上直接复用历史指令（140 ms 滞后，圆弧/八字 3D 误差 32.0 / 25.0 mm）与重标定 State-VLA + IDM（0 ms 滞后，7.2 / 5.7 mm）。</span>
+          <span data-lang="en"><strong>Real-Data 3D Tracking Animation (50 Hz Unitree G1-D Pinocchio FK Logs, 0.0000 mm Target Alignment):</strong> Direct playback comparing reused commands on the high-lag controller (140 ms lag, 32.0 / 25.0 mm 3D RMS on circle / figure-8) against recalibrated State + IDM (0 ms lag, 7.2 / 5.7 mm 3D RMS).</span>
+          <span data-lang="zh"><strong>实机数据三维跟踪动画（50 Hz Unitree G1-D Pinocchio FK 日志直接渲染，0.0000 mm 目标对齐）：</strong>直观对比大滞后底层上直接复用历史指令（140 ms 滞后，圆弧/八字 3D 误差 32.0 / 25.0 mm）与重标定 State + IDM（0 ms 滞后，7.2 / 5.7 mm）。</span>
         </figcaption>
       </figure>
 
@@ -325,9 +325,9 @@
       <h2 class="section-title"><span data-lang="en">Limitations</span><span data-lang="zh">局限与后续方向</span></h2>
       <ul class="clean-list">
         <li data-lang="en">The per-joint linear ridge IDM assumes weakly coupled per-joint inertia in light-to-moderate payload regimes; heavy dynamic payloads (&gt;3 kg per arm) will benefit from coupled multi-joint dynamics features.</li>
-        <li data-lang="en">Integrating online causal torque shielding directly with closed-loop high-speed VLA policies across randomized heavy parcels remains an active next verification step beyond the 2&times; contact-braking trials.</li>
+        <li data-lang="en">Integrating online causal torque shielding directly with closed-loop high-speed manipulation policies across randomized heavy parcels remains an active next verification step beyond the 2&times; contact-braking trials.</li>
         <li data-lang="zh">当前分关节岭回归 IDM 假设中轻负载下关节间耦合较弱，扩展至单臂 &gt;3 kg 重载时需引入多关节耦合动力学特征。</li>
-        <li data-lang="zh">因果正向力矩护盾已在 2&times; 接触制动实机中验证过载压降，与随机重物高速 VLA 闭环策略的全天候联动是下一步推进重点。</li>
+        <li data-lang="zh">因果正向力矩护盾已在 2&times; 接触制动实机中验证过载降幅，与随机重物高速闭环策略的全天候联动是下一步推进重点。</li>
       </ul>
     </div>
   </section>
