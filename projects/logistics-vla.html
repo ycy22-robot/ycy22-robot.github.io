@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logistics Sorting 0–1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop — Changyu Yue</title>
+  <title>Logistics Sorting 0→1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop — Changyu Yue</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
 </head>
-<body data-title-en="Logistics Sorting 0–1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop — Changyu Yue" data-title-zh="物流分拣场景数采-训练-部署-加速 0-1 与 Agentic Real2Sim2Real Loop — 岳昌宇">
+<body data-title-en="Logistics Sorting 0→1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop — Changyu Yue" data-title-zh="物流分拣场景数采-训练-部署-加速 0→1 与 Agentic Real2Sim2Real Loop — 岳昌宇">
 
 <header class="site-header">
   <div class="container header-inner">
@@ -33,8 +33,8 @@
   <section class="proj-hero">
     <div class="container">
       <h1 class="proj-title">
-        <span data-lang="en">Bimanual Humanoid Logistics Sorting: 0–1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop</span>
-        <span data-lang="zh">物流分拣场景数采-训练-部署-加速 0-1 与 Agentic Real2Sim2Real Loop</span>
+        <span data-lang="en">Bimanual Humanoid Logistics Sorting: 0&rarr;1 Data–Train–Deploy–Speedup &amp; Agentic Real2Sim2Real Loop</span>
+        <span data-lang="zh">物流分拣场景数采-训练-部署-加速 0&rarr;1 与 Agentic Real2Sim2Real Loop</span>
       </h1>
       <p class="proj-subtitle">
         <span data-lang="en">0&rarr;1 VR teleoperation &amp; deterministic data flywheel, full &pi;0.5 post-training with seamless online HG-DAgger &amp; RTC, 2&times; accelerated execution, and calibrated Real2Sim / privileged data distillation on Unitree G1-D</span>
@@ -56,10 +56,10 @@
     <div class="container">
       <h2 class="section-title"><span data-lang="en">Abstract</span><span data-lang="zh">摘要</span></h2>
       <p class="abstract-text" data-lang="en">
-        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires four tightly coupled pillars on Unitree G1-D (dual parallel grippers and 3-finger hands): (1) a <strong>0&rarr;1 teleoperation and deterministic data pipeline</strong> (&lt;200 ms PICO VR async Pinocchio IK, 50 Hz logging stability 16%&rarr;84%, 30 Hz multi-cam drop &le;1%, automated frame QC across 1,800+ real episodes); (2) <strong>&pi;0.5 post-training with seamless online HG-DAgger &amp; Real-Time Action Chunking</strong> (zero-jump relative-pose VR takeover &rarr; progressive handoff, &gt;90% smoother chunk boundaries); (3) <strong>2&times; execution speedup</strong> via kinematically constrained trajectory resampling (1.37&times;) and accelerated execution stride, cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel; and (4) an <strong>agentic Real2Sim2Real &amp; privileged data distillation pipeline</strong> featuring automated multi-gate camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim closed-loop policy evaluation, and calibrated 3-camera OptiX privileged rigid-box flip synthesis for oversized cartons beyond the 66.2 mm gripper jaw opening.
+        Deploying bimanual humanoid manipulation in cluttered logistics sorting requires four tightly coupled pillars on Unitree G1-D (dual parallel grippers and 3-finger hands): (1) a <strong>0&rarr;1 teleoperation and deterministic data pipeline</strong> (&lt;200 ms PICO VR async Pinocchio IK, 50 Hz logging stability 16%&rarr;84%, 30 Hz multi-cam drop &le;1%, automated frame QC across 1,800+ real episodes); (2) <strong>&pi;0.5 post-training with seamless online HG-DAgger &amp; Real-Time Action Chunking</strong> (zero-jump relative-pose VR takeover &rarr; progressive handoff, &gt;90% smoother chunk boundaries); (3) <strong>2&times; execution speedup</strong> via kinematically constrained trajectory resampling (1.37&times;) and accelerated execution stride, speeding active mixed-parcel flipping cycle to ~4–6 s per parcel; and (4) an <strong>agentic Real2Sim2Real &amp; privileged data distillation pipeline</strong> featuring automated multi-gate camera/240 Hz physics calibration (&lt;1&deg; held-out joint RMSE), zero-shot real-to-sim closed-loop policy evaluation, and calibrated 3-camera OptiX privileged rigid-box flip synthesis for oversized cartons beyond the 66.2 mm gripper jaw opening.
       </p>
       <p class="abstract-text" data-lang="zh">
-        双臂人形机器人在密集混堆物流分拣中落地，围绕 Unitree G1-D（兼容双夹爪与三指灵巧手）打通四大核心模块：（1）<strong>0&rarr;1 低延迟遥操与高确定性数采管线</strong>（&lt;200 ms PICO VR 旋转约束异步 Pinocchio IK，50 Hz 录制稳定率 16%&rarr;84%，30 Hz 多相机丢帧 &le;1%，自动帧级质控与数据飞轮，累计 1,800+ 条真机数据）；（2）<strong>&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC</strong>（从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环，块间平滑度提升 90%+）；（3）<strong>2&times; 真机加速闭环</strong>（运动学约束重采样 1.37&times; 与 2&times; 步幅执行，混堆翻包活跃周期由 7–10 s 缩短至约 4–6 s/件）；（4）<strong>Agentic Real2Sim2Real 与特权数据蒸馏</strong>（自动化多门控相机与 240 Hz 物理标定实现留出集全关节 RMSE &lt;1&deg;，支持纯真机操作策略零样本仿真闭环评测，并构建面向超夹爪开口硬纸箱的 3 视角 OptiX 特权翻箱合成与蒸馏管线）。
+        双臂人形机器人在密集混堆物流分拣中落地，围绕 Unitree G1-D（兼容双夹爪与三指灵巧手）打通四大核心模块：（1）<strong>0&rarr;1 低延迟遥操与高确定性数采管线</strong>（&lt;200 ms PICO VR 旋转约束异步 Pinocchio IK，50 Hz 录制稳定率 16%&rarr;84%，30 Hz 多相机丢帧 &le;1%，自动帧级质控与数据飞轮，累计 1,800+ 条真机数据）；（2）<strong>&pi;0.5 全量后训练与丝滑在线 HG-DAgger / RTC</strong>（从 0 搭建零跳变相对位姿 VR 接管与渐进交还纠错闭环，块间平滑度提升 90% 以上）；（3）<strong>2&times; 真机加速闭环</strong>（运动学约束重采样 1.37&times; 与 2&times; 步幅执行，混堆翻包活跃周期提速至 4–6 s/件）；（4）<strong>Agentic Real2Sim2Real Loop</strong>（自动化多门控相机与 240 Hz 物理标定实现留出集全关节 RMSE &lt;1&deg;，支持纯真机操作策略零样本仿真闭环评测，并构建面向超夹爪开口硬纸箱的 3 视角 OptiX 特权翻箱合成与蒸馏管线）。
       </p>
     </div>
   </section>
