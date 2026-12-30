@@ -175,14 +175,36 @@
     </div>
   </section>
 
-  <!-- ONLINE HG-DAGGER & REAL2SIM -->
+  <!-- ONLINE HG-DAGGER & CALIBRATED REAL2SIM -->
   <section class="section" id="real2sim">
     <div class="container">
-      <h2 class="section-title"><span data-lang="en">Online HG-DAgger &amp; Real2Sim 3DGS Synthesis</span><span data-lang="zh">在线 HG-DAgger 纠错与 Real2Sim 3DGS 数字孪生</span></h2>
+      <h2 class="section-title"><span data-lang="en">Calibrated Real2Sim Digital Twin &amp; Online HG-DAgger</span><span data-lang="zh">高保真 Real2Sim 标定仿真与在线 HG-DAgger 纠错</span></h2>
 
       <div class="media-grid-2">
         <figure class="media-fig">
-          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline poster="../assets/teleop/hg_dagger_demo.jpg">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/logistics/real2sim_zeroshot_vla.jpg">
+            <source src="../assets/logistics/real2sim_zeroshot_vla.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Zero-Shot Real-to-Sim &pi;0.5 Closed-Loop Evaluation (1.0&times; Real-Time)</span><span data-lang="zh">纯真机 &pi;0.5 零样本仿真闭环评测（1.0&times; 实时）</span></strong> —
+            <span data-lang="en">A real-robot-only &pi;0.5 policy dropped zero-shot into our 3-camera RTX/OptiX calibrated Isaac Sim workstation completes 4/4 sequential rigid-box flips with zero drops (reproducing real-robot slip modes on wide cartons).</span>
+            <span data-lang="zh">从未见过仿真的纯真机 &pi;0.5 策略零样本放入头+双腕 3 视角 RTX/OptiX 标定 Isaac Sim 工位，1.0&times; 实时完成 4/4 连续顺序翻箱且零掉地（并复现真机宽纸箱推滑边界）。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/logistics/real2sim_split_replay.jpg">
+            <source src="../assets/logistics/real2sim_split_replay.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong><span data-lang="en">Real vs. Calibrated Sim Synchronized Replay (1.0&times; Real-Time)</span><span data-lang="zh">真机 vs. 240 Hz 标定仿真同帧分屏回放（1.0&times; 实时）</span></strong> —
+            <span data-lang="en">Side-by-side 180&deg; carton flip and push-to-belt maneuvers replayed strictly causally with 240 Hz real gravity, hardware PD gains, online gravity compensation, and calibrated contact friction.</span>
+            <span data-lang="zh">180&deg; 硬纸箱翻转与平推送带严格因果同帧对照：240 Hz 真实重力、原厂 PD 增益、在线重力补偿与标定接触摩擦下实现动作与翻转形态对齐。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/teleop/hg_dagger_demo.jpg">
             <source src="../assets/teleop/hg_dagger_demo.mp4" type="video/mp4">
           </video>
           <figcaption>
@@ -193,7 +215,16 @@
         </figure>
 
         <figure class="media-fig">
-          <video controls muted loop playsinline poster="../assets/logistics/real2sim_3dgs.jpg">
+          <img class="fig-img" style="aspect-ratio:16/9;object-fit:contain;background:#ffffff;" src="../assets/logistics/real2sim_physics_calib.png" alt="240 Hz calibrated PhysX replay versus 250 Hz real Unitree G1-D joint and gripper tracking" data-cap-en="240 Hz Calibrated PhysX Replay vs. 250 Hz Real G1-D Telemetry (<1° held-out joint RMSE, 0.97 mm gripper RMSE)" data-cap-zh="240 Hz 物理标定仿真 vs. 250 Hz 真机 G1-D 关节与夹爪轨迹追踪（留出全关节 RMSE <1°、夹爪 0.97 mm）">
+          <figcaption>
+            <strong><span data-lang="en">240 Hz Physics &amp; Gravity-Compensation Calibration</span><span data-lang="zh">240 Hz 动力学与在线重力补偿标定曲线</span></strong> —
+            <span data-lang="en">Pure 50 Hz target-command replay (zero recorded torques) achieves &lt;1&deg; held-out joint RMSE across 48.5 s and 0.97 mm gripper stroke RMSE (click to zoom).</span>
+            <span data-lang="zh">纯 50 Hz 策略级指令回放（零录制力矩注入）在 48.5 s 留出轨迹上实现全关节 RMSE &lt;1&deg;、夹爪行程 RMSE 0.97 mm（点击放大）。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-fig">
+          <video style="aspect-ratio:16/9;object-fit:contain;background:#0f172a;" controls muted loop playsinline preload="metadata" poster="../assets/logistics/real2sim_3dgs.jpg">
             <source src="../assets/logistics/real2sim_3dgs.mp4" type="video/mp4">
           </video>
           <figcaption>
@@ -204,31 +235,21 @@
         </figure>
 
         <figure class="media-fig">
-          <video controls muted loop playsinline poster="../assets/logistics/sim_real_mix.jpg">
-            <source src="../assets/logistics/sim_real_mix.mp4" type="video/mp4">
-          </video>
+          <img class="fig-img" style="aspect-ratio:16/9;object-fit:contain;background:#ffffff;" src="../assets/logistics/gs_real_vs_render.png" alt="Real tabletop workstation camera view versus calibrated 3DGS render" data-cap-en="Real tabletop camera view vs. calibrated 3DGS render (Food-Service Benchmark)" data-cap-zh="餐饮桌面真机相机画面 vs. 标定 3DGS 渲染对比">
           <figcaption>
-            <span data-lang="en"><strong>Randomized Conveyor Parcel-Feed Digital Twin (Isaac Sim)</strong> — Multi-SKU continuous conveyor physics simulation supporting digital-twin setup and synthetic dataset generation.</span>
-            <span data-lang="zh"><strong>Isaac Sim 随机连续供包数字孪生场景</strong> — 多规格包裹连续供料物理仿真环境，用于工位数字孪生与合成数据搭建。</span>
-          </figcaption>
-        </figure>
-
-        <figure class="media-fig">
-          <img class="fig-img" src="../assets/logistics/gs_real_vs_render.png" alt="Real workstation camera view versus calibrated 3DGS render" data-cap-en="Real workstation camera view vs. calibrated 3DGS render" data-cap-zh="真机工位相机画面 vs. 标定 3DGS 渲染对比">
-          <figcaption>
-            <strong><span data-lang="en">Real Camera vs. 3DGS Render</span><span data-lang="zh">真机相机画面 vs. 3DGS 标定渲染</span></strong> —
-            <span data-lang="en">Photorealistic workstation alignment for scalable synthetic data generation (click to zoom).</span>
-            <span data-lang="zh">高保真工位外观对齐，支撑大规模合成数据生成（点击放大）。</span>
+            <strong><span data-lang="en">Real Tabletop Camera vs. 3DGS Render (Food-Service Benchmark)</span><span data-lang="zh">餐饮桌面真机画面 vs. 3DGS 标定渲染</span></strong> —
+            <span data-lang="en">Photorealistic tabletop alignment for scalable synthetic data generation (click to zoom).</span>
+            <span data-lang="zh">高保真桌面外观对齐，支撑大规模合成数据生成（点击放大）。</span>
           </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- CONCISE 4-ROW INFRASTRUCTURE TABLE -->
+  <!-- CONCISE 5-ROW INFRASTRUCTURE TABLE -->
   <section class="section" id="infra">
     <div class="container">
-      <h2 class="section-title"><span data-lang="en">Deterministic Teleoperation &amp; Data Infrastructure</span><span data-lang="zh">高实时遥操与数采基建指标</span></h2>
+      <h2 class="section-title"><span data-lang="en">Deterministic Teleoperation, Data &amp; Real2Sim Infrastructure</span><span data-lang="zh">高实时遥操、数采与 Real2Sim 标定基建指标</span></h2>
       <div class="table-wrap">
         <table class="booktabs">
           <thead>
@@ -259,13 +280,18 @@
               <td><span data-lang="en">Kinematically constrained resampling + real-time action chunking</span><span data-lang="zh">运动学约束时间重采样 + 实时动作块平滑衔接</span></td>
               <td class="num">1.37&times; / &gt;90% smoother</td>
             </tr>
+            <tr>
+              <td>Calibrated Real2Sim Twin</td>
+              <td><span data-lang="en">Checkerboard intrinsics/extrinsics + 240 Hz gravity/PD/RNEA compensation + contact friction SysID</span><span data-lang="zh">棋盘格内外参标定 + 240 Hz 真实重力/原厂 PD/在线重力补偿 + 接触摩擦辨识</span></td>
+              <td class="num">&lt;1&deg; RMSE / 4/4 zero-shot sim</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <div class="note-box">
-        <span data-lang="en"><strong>Scope Note:</strong> The ~4–6 s/parcel throughput measures active parcel-flipping cycles on the calibrated workstation (excluding upstream conveyor replenishment wait time). Pushing 50 Hz compliance from 84% to hard microsecond determinism requires moving the innermost recording loop into C++ real-time threads.</span>
-        <span data-lang="zh"><strong>统计边界说明：</strong>约 4–6 s/件严格对应标定工位上翻包作业的活跃周期（不含上游供包等待时间）。在 Python 编排层将 50 Hz 稳定率由 16% 提至 84% 后，若需微秒级硬实时确定性，需将最内层采集循环下沉至 C++ 实时线程。</span>
+        <span data-lang="en"><strong>Scope Note:</strong> The ~4–6 s/parcel throughput measures active parcel-flipping cycles on the calibrated workstation (excluding upstream conveyor replenishment wait time). For Real2Sim, physics/camera calibration (&lt;1&deg; held-out joint RMSE) and zero-shot real-to-sim &pi;0.5 closed-loop validation (83%–100% contact alignment across real checkpoints, with a verified 4/4 sequential rollout and zero drops) are completed; RL-teacher synthetic trajectory generation and sim-real mixed fine-tuning back onto real hardware are active next-stage work.</span>
+        <span data-lang="zh"><strong>统计边界说明：</strong>约 4–6 s/件严格对应标定工位上翻包作业的活跃周期（不含上游供包等待时间）。Real2Sim 部分已完成相机内外参标定、240 Hz 动力学标定（留出全关节 RMSE &lt;1&deg;）与纯真机 &pi;0.5 零样本仿真闭环验证（多权重实现 83%–100% 视觉—运动接触对准，并完成单次 4/4 连续顺序零掉地闭环）；基于特权 RL Teacher 批量合成硬纸箱数据并混训回迁真机为正在推进的下一阶段工作。</span>
       </div>
     </div>
   </section>

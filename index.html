@@ -102,10 +102,10 @@
               <span data-lang="zh">宇树科技 · Unitree G1-D · 双夹爪与三指灵巧手 · 1,800+ 条真机数据</span>
             </div>
             <p class="research-desc" data-lang="en">
-              Built the full bimanual manipulation pipeline from scratch—low-latency (&lt;200 ms) VR teleoperation, deterministic 50 Hz logging (stability 16%&rarr;84%, 30 Hz drop &le;1%), automated data quality control, and online HG-DAgger across 1,800+ real episodes. Deployed full fine-tuning of &pi;0.5 with real-time action chunking (&gt;90% smoother boundaries), cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel at 2&times; execution tempo.
+              Built the full bimanual manipulation pipeline from scratch—low-latency (&lt;200 ms) VR teleoperation, deterministic 50 Hz logging (stability 16%&rarr;84%, 30 Hz drop &le;1%), automated data quality control, and online HG-DAgger across 1,800+ real episodes. Deployed full fine-tuning of &pi;0.5 with real-time action chunking (&gt;90% smoother boundaries), cutting active mixed-parcel flipping cycle time from 7–10 s to ~4–6 s per parcel at 2&times; tempo, alongside a 240 Hz physics- and camera-calibrated Real2Sim twin (&lt;1&deg; held-out joint RMSE) enabling zero-shot real-to-sim &pi;0.5 closed-loop evaluation.
             </p>
             <p class="research-desc" data-lang="zh">
-              从 0 搭建低延迟（&lt;200 ms）VR 遥操与高确定性 50 Hz 数采管线（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）、自动化帧级质控与在线 HG-DAgger 纠错闭环，累计覆盖 1,800+ 条真机数据。落地 &pi;0.5 全量微调与实时动作块平滑衔接（平滑度提升 90%+），2&times; 加速下将混堆翻包活跃周期由 7–10 s 缩至约 4–6 s/件。
+              从 0 搭建低延迟（&lt;200 ms）VR 遥操与高确定性 50 Hz 数采管线（稳定率 16%&rarr;84%，30 Hz 丢帧 &le;1%）、自动化帧级质控与在线 HG-DAgger 纠错闭环，累计覆盖 1,800+ 条真机数据。落地 &pi;0.5 全量微调与实时动作块平滑衔接（平滑度提升 90%+），2&times; 加速下将混堆翻包活跃周期由 7–10 s 缩至约 4–6 s/件，并构建 240 Hz 物理与相机标定 Real2Sim 仿真环境（留出全关节 RMSE &lt;1&deg;），支持纯真机 &pi;0.5 零样本仿真闭环评测。
             </p>
             <div class="inline-links">
               <a href="projects/logistics-vla.html"><span data-lang="en">Project Page (Real &amp; Sim Videos)</span><span data-lang="zh">项目详情页（含真机与仿真视频）</span></a>
@@ -250,7 +250,7 @@
           </p>
         </article>
 
-        <!-- Demo 2 (Row 1 Right): Logistics 2x Accelerated Long Rollout + 3rd-Person (31 s) -->
+        <!-- Demo 2 (Row 1 Right): Logistics 2x Accelerated Long Rollout + 3rd-Person (31 s) + Real2Sim Eval -->
         <article class="demo-item" data-tabs>
           <div class="tab-panel active" data-tab-panel="demo-log-2x">
             <video controls muted loop playsinline preload="metadata" poster="assets/logistics/logistics_2x_long_hd.jpg">
@@ -262,6 +262,11 @@
               <source src="assets/logistics/logistics_2x_long_3rd.mp4" type="video/mp4">
             </video>
           </div>
+          <div class="tab-panel" data-tab-panel="demo-log-r2s">
+            <video controls muted loop playsinline preload="metadata" poster="assets/logistics/real2sim_zeroshot_vla.jpg">
+              <source src="assets/logistics/real2sim_zeroshot_vla.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="demo-head">
             <h3 class="demo-title">
               <span data-lang="en">2&times; Accelerated Humanoid Parcel Flipping (58 s Unedited HD)</span>
@@ -270,13 +275,14 @@
             <div class="mini-tabs" role="tablist">
               <button type="button" class="tab-btn active" data-tab-btn="demo-log-2x" aria-selected="true"><span data-lang="en">2&times; HD (58 s)</span><span data-lang="zh">2&times; 高清 (58 s)</span></button>
               <button type="button" class="tab-btn" data-tab-btn="demo-log-3rd" aria-selected="false"><span data-lang="en">3rd-Person (31 s)</span><span data-lang="zh">第三视角 (31 s)</span></button>
+              <button type="button" class="tab-btn" data-tab-btn="demo-log-r2s" aria-selected="false"><span data-lang="en">Real2Sim Eval</span><span data-lang="zh">仿真闭环</span></button>
             </div>
           </div>
           <p class="demo-desc" data-lang="en">
-            Unedited 58 s real-time (1.0&times;) accelerated rollout: 10 consecutive mixed flips in less time than 8 flips at 1&times; (~4–6 s/parcel), paired with a 31 s third-person sorting rollout (7 flips).
+            Unedited 58 s real-time (1.0&times;) accelerated rollout (10 flips, ~4–6 s/parcel), 31 s third-person sorting (7 flips), and zero-shot real-trained &pi;0.5 evaluation in our 240 Hz calibrated Isaac Sim twin (4/4 sequential flips at 1.0&times;).
           </p>
           <p class="demo-desc" data-lang="zh">
-            真实 1.0&times; 实时 58 秒一镜到底加速实拍：更短时间内连续完成 10 件混堆翻包（活跃周期约 4–6 s/件），附 31 秒第三视角连续分拣实拍（7 连翻）。
+            真实 1.0&times; 实时 58 秒一镜到底加速实拍（10 连翻，约 4–6 s/件）、31 秒第三视角分拣（7 连翻），以及纯真机 &pi;0.5 在 240 Hz 标定 Isaac Sim 同工位中的零样本 1.0&times; 实时闭环评测（4/4 连续翻箱）。
           </p>
         </article>
 
